@@ -3,7 +3,9 @@
   // The full working version shows only when previewing locally or with ?preview in the URL (not linked anywhere).
   const FULL = ["localhost", "127.0.0.1", ""].includes(location.hostname) || new URLSearchParams(location.search).has("preview");
   document.body.classList.toggle("is-full", FULL);
-  const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => FULL || !p.draft), WIP = window.IN_PROGRESS;
+  const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => FULL || !p.draft), WIP = FULL ? window.IN_PROGRESS
+    // Publicly, draft projects show as blurred "in progress" cards instead of disappearing.
+    : [...window.PROJECTS.filter((p) => p.draft).map((p) => ({ title: p.title, org: p.org, date: p.date, tags: p.tags, text: p.summary })), ...window.IN_PROGRESS];
   const app = document.getElementById("app");
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bySlug = (s) => PROJECTS.find((p) => p.slug === s);
@@ -418,9 +420,9 @@
   // Re-clicking the same section link should still scroll there
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute("href") === location.hash) route(); });
 
-  // Top-bar label: what visitors see is the Beta Portfolio; the full version is marked as a private preview.
-  document.getElementById("navLinks").insertAdjacentHTML("afterbegin",
-    `<span class="nav-beta"><span class="dot"></span>${FULL ? "Full portfolio (private preview)" : "Beta Portfolio"}</span>`);
+  // Top-bar label next to the name, on the public Beta Portfolio only.
+  if (!FULL) document.querySelector(".brand").insertAdjacentHTML("afterend",
+    `<span class="nav-beta"><span class="dot"></span>Beta Portfolio</span>`);
 
   document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("hashchange", route);
