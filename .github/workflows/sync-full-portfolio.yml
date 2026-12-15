@@ -1,0 +1,27 @@
+# Keeps the full-portfolio working branch up to date with main.
+# Whenever something is pushed to main (the public Beta Portfolio), it is merged into full-portfolio.
+# If the merge conflicts, this run fails and the conflict has to be resolved by hand.
+name: Sync main into full-portfolio
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: full-portfolio
+          fetch-depth: 0
+      - name: Merge main into full-portfolio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+          git push origin full-portfolio
