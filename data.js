@@ -193,18 +193,39 @@ window.PROJECTS = [
     slug: "battery-testbench-v1",
     title: "Battery Characterization Testbench V1",
     org: "Personal project · reviving SLA batteries",
-    date: "2025",
-    status: "In progress",
+    date: "Fall 2025",
+    status: "Completed",
     tags: ["Electronics", "Embedded & Software", "Integration", "Testing & Validation"],
-    cover: "assets/img/tb1-render.jpg",
+    cover: "assets/img/tb1-sla-batteries.jpg",
     summary:
-      "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data.",
+      "Rescuing sealed lead-acid batteries from the dumpster, recovery-charging them, and building a simple discharge rig to find out how much capacity they really had left.",
     story: [
-      P("I had a stack of scavenged sealed lead-acid batteries and some custom Li-ion packs, and no way to tell which were still worth using. V1 of my testbench answers that by discharging each battery through power resistors and logging the voltage, then fitting discharge, power and capacity curves to the data."),
-      I("assets/img/tb1-render.jpg", "The testbench board, rendered in KiCad."),
-      P("An NMOS switches the battery across the load resistor, and a resistor divider with a filter capacitor scales the battery voltage down into the Arduino's ADC. A Raspberry Pi collects the readings."),
-      I2(["assets/img/tb1-circuit.jpg", "The measurement circuit: an NMOS-switched load and a filtered divider into the ADC."], ["assets/img/tb1-bench.jpg", "Testing a pack on the bench."]),
-      P("V1 showed me what I actually needed, which became Testbench V2: precise constant-current and constant-power control instead of a fixed resistor."),
+      P("This one started with a dumpster. Some sealed lead-acid (SLA) batteries at MRDC were on their way out, and I figured I'd try to bring them back to life and find out how much capacity they actually had left."),
+      I("assets/img/tb1-sla-batteries.jpg", "The rescued batteries: 12 V, 7 Ah sealed lead-acid packs."),
+
+      H("Bringing them back"),
+      P("They showed up deeply discharged, sitting somewhere around 8.5–10 V on packs that should be 12 V nominal. So the first job was a slow recovery charge, done the standard way for lead-acid: constant current at 0.1–0.2C up to about 14.5 V, then constant voltage until the current tapered off to about 0.03–0.05C."),
+      P("Right after charging they'd float at about 13.5 V, which looks great but is mostly surface charge, not real stored energy. I bled that off before any measurement counted."),
+
+      H("The discharge rig"),
+      P("To actually measure capacity I needed to pull a known load off them and log what happened. I drew up a board in KiCad: an Arduino Uno-style shield with a TO-220 N-MOSFET switching four power resistors, a 100k/10k divider so the Arduino could read the battery voltage, and a screw terminal for the battery."),
+      I("assets/img/tb1-circuit.jpg", "The measurement circuit: an NMOS-switched resistive load and a divider into the ADC."),
+      P("I looked into getting it fabbed through GT, decided the boards that came out of there weren't good enough, and soldered it up on perfboard instead."),
+      I("assets/img/tb1-render.jpg", "The shield layout, rendered in KiCad."),
+
+      H("What the data said"),
+      P("From the logged discharges I worked out the coulomb count, state of charge, state of power and delivered capacity. The answer wasn't great: capacity was badly degraded, and every charge-discharge cycle recovered less than the one before. These batteries were past saving, so they went back where I found them."),
+
+      H("What it taught me"),
+      P("The rig gave me answers, but it kept showing me its limits:"),
+      L([
+        "A fixed resistive load meant I couldn't hold a constant current or constant power.",
+        "An Arduino ADC across a divider capped the measurement resolution.",
+        "There was no real current sensing and no overcurrent protection.",
+        "Power was capped by what a handful of resistors could dissipate.",
+      ]),
+      P("I kept thinking about what a proper instrument would look like, and that turned into V2."),
+      LK("Battery Characterization Testbench V2", "#/project/battery-testbench-v2"),
     ],
   },
   {
