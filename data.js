@@ -409,10 +409,10 @@ window.PROJECTS = [
       P("The model has a real limitation: it treats the screw as isotropic PLA, which really only holds for something like an injection-molded thermoplastic. FDM prints aren't isotropic. Even if a part were thin enough to be almost entirely solid walls with very little infill, those walls are still weaker between layers than along them. I added extra safety factor to cover the gap, but the analysis is an estimate, not a guarantee."),
       H("The electronics"),
       P("Without a microcontroller, the timing comes from a 555 timer wired as a one-shot. Pressing a button triggers the 555, and its output drives the gate of a low-side NMOS that switches the gear motor on for one dispense. The motor only ever needs to turn one way, so a single MOSFET is enough, with a flyback diode across the motor to protect it from inductive spikes."),
-      P("The dispense time is set by the 555's timing resistor and capacitor. On the breadboard I swapped the fixed timing resistor for a potentiometer, so I could dial in how long each dispense runs, and with it how much food comes out."),
-      I("assets/img/squirrel-breadboard.jpg", "The breadboard prototype: 555 timer, NMOS and timing potentiometer driving the gear motor and printed screw."),
-      P("Before building it, I validated the circuit in LTspice XVII. I wrote a custom SPICE model for the NMOS and a pulse source with a switch model to simulate pressing the button, then checked that one press gives one clean, timed motor pulse."),
+      P("Before building anything, I validated the circuit in LTspice XVII. I wrote a custom SPICE model for the NMOS and a pulse source with a switch model to simulate pressing the button, then checked that one press gives one clean, timed motor pulse."),
       I("assets/img/squirrel-ltspice.jpg", "LTspice simulation: the button press (blue) and the timed motor output (green), above the 555 one-shot and NMOS motor driver schematic."),
+      P("The dispense time is set by the 555's timing resistor and capacitor. Once the simulation checked out, I built it on a breadboard and swapped the fixed timing resistor for a potentiometer, so I could dial in how long each dispense runs, and with it how much food comes out."),
+      I("assets/img/squirrel-breadboard.jpg", "The breadboard prototype: 555 timer, NMOS and timing potentiometer driving the gear motor and printed screw."),
       P("The next step was a PCB with a three-cell Li-ion battery system, including a BMS and USB charging, so the feeder could run on the windowsill without a wall outlet."),
 
       H("Discontinuation"),
