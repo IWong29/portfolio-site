@@ -74,6 +74,7 @@ const L = (items) => ({ t: "list", items });                    // bullet list
 const I = (n, caption) => ({ t: "img", items: [{ src: typeof n === "number" ? IMG(n) : n, caption }] });   // one image
 const I2 = (a, b) => ({ t: "img", items: [a, b].map(([n, caption]) => ({ src: typeof n === "number" ? IMG(n) : n, caption })) }); // two side by side
 const YT = (id, caption) => ({ t: "yt", id, caption });         // YouTube video
+const LK = (label, href) => ({ t: "link", label, href });     // button link, e.g. "#/wip/spotify-controller" or "#/project/<slug>"
 const V = (src, poster, caption) => ({ t: "video", src, poster, caption }); // local video
 
 window.PROJECTS = [
@@ -94,6 +95,10 @@ window.PROJECTS = [
 
       H("DC-Link Generator"),
       P("In progress. A tool for sizing and generating DC-link capacitor banks for motor drives and inverters, so I don't have to redo the ripple-current and capacitance calculations by hand for every board. Details coming soon."),
+
+      H("Spotify Controller"),
+      P("An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback. It was a test of how far AI could carry a hardware project from idea to working code."),
+      LK("See the Spotify Controller project", "#/wip/spotify-controller"),
     ],
   },
   {

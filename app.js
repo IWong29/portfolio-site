@@ -7,6 +7,7 @@
   // A project's type is the first word of its header line, e.g. "Research · ..." -> Research.
   const TYPES = ["Research", "Team", "Outreach", "Personal"];
   const typeOf = (p) => TYPES.find((t) => p.org.startsWith(t)) || "Other";
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const STATUSES = ["Completed", "In progress", "Discontinued"];
   const statusOf = (p) => p.status || "In progress";
   const badge = (p) => `<span class="status s-${statusOf(p).toLowerCase().replace(/ /g, "-")}">${esc(statusOf(p))}</span>`;
@@ -124,7 +125,7 @@
         <h3 class="subhead reveal" id="wipHead" style="margin-top:56px">In progress</h3>
         <div class="wip" id="wip">
           ${WIP.map((w) => `
-            <div class="card reveal" data-type="${typeOf(w)}" data-status="${statusOf(w)}" data-tags="${esc((w.tags || []).join("|"))}"><span class="pulse"></span><div>
+            <div class="card reveal" id="wip-${slugify(w.title)}" data-type="${typeOf(w)}" data-status="${statusOf(w)}" data-tags="${esc((w.tags || []).join("|"))}"><span class="pulse"></span><div>
               <h4>${esc(w.title)}</h4>
               <p>${esc([w.org.replace(/^Personal project( · )?/, ""), w.date].filter(Boolean).map((s) => s[0].toUpperCase() + s.slice(1)).join(" · "))}${(w.org.replace(/^Personal project( · )?/, "") || w.date) && w.text ? ". " : ""}${esc(w.text || "")}</p>
               ${w.tags ? `<div class="chips">${w.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
@@ -204,6 +205,7 @@
     return p.story.map((b) => {
       if (b.t === "h") return `<h2 class="story-h">${esc(b.text)}</h2>`;
       if (b.t === "p") return `<p>${esc(b.text)}</p>`;
+      if (b.t === "link") return `<p><a class="btn" href="${esc(b.href)}">${esc(b.label)} <span class="arrow">→</span></a></p>`;
       if (b.t === "list") return `<ul>${b.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
       if (b.t === "img") return `<div class="story-media${b.items.length > 1 ? " pair" : ""}">${b.items.map(fig).join("")}</div>`;
       if (b.t === "yt") return `<div class="story-media"><figure class="video"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(b.id)}" title="${esc(b.caption)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>${esc(b.caption)}</figcaption></figure></div>`;
@@ -357,9 +359,12 @@
         document.title = "Ian Wong · Portfolio";
         wireHome();
       }
-      const target = ["about", "projects", "resume", "contact"].includes(page) ? document.getElementById(page) : null;
+      // #/wip/<slug> jumps to an in-progress card and flashes it.
+      const target = page === "wip" ? document.getElementById("wip-" + slug)
+        : ["about", "projects", "resume", "contact"].includes(page) ? document.getElementById(page) : null;
+      if (page === "wip" && target) { target.classList.add("in", "flash"); setTimeout(() => target.classList.remove("flash"), 2200); }
       requestAnimationFrame(() => {
-        if (target) target.scrollIntoView({ behavior: "smooth" });
+        if (target) target.scrollIntoView({ behavior: "smooth", block: page === "wip" ? "center" : "start" });
         else window.scrollTo({ top: 0, behavior: "instant" });
       });
     }
