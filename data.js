@@ -186,6 +186,7 @@ window.PROJECTS = [
       P("Datasheets for small brushless motors rarely tell you how they actually perform across their operating range. This dynamometer measures it directly: torque, speed and efficiency maps from a rotary torque sensor, with custom field-oriented control firmware on an ESP32. An in-house motor driver PCB is on the way."),
       I("assets/img/dyno-cad.jpg", "Work-in-progress CAD of the dyno bench."),
       I2(["assets/img/dyno-absorber.jpg", "The absorber actuator, which loads the motor under test."], ["assets/img/dyno-bench.jpg", "The bench setup at home."]),
+      I("assets/img/dyno-bringup.jpg", "Bring-up: the motor under test, inline torque sensor and absorber, wired up on a breadboard."),
     ],
   },
   {
@@ -501,6 +502,20 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: "wind-turbine-mppt",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Wind Turbine with MPPT Control",
+    org: "Personal project",
+    date: "2026",
+    status: "In progress",
+    tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"],
+    cover: "assets/img/wind-turbine-build.jpg",
+    summary: "A small wind turbine with maximum power point tracking control. Details coming soon.",
+    story: [
+      I("assets/img/wind-turbine-build.jpg", "Early hardware on the extrusion frame."),
+    ],
+  },
+  {
     slug: "workbench",
     title: "Engineering Workbench",
     org: "Personal project",
@@ -515,6 +530,9 @@ window.PROJECTS = [
       I2(["assets/img/workbench-3-lights.jpg", "Lights and storage on top."], ["assets/img/workbench-4-night.jpg", "At night."]),
       P("The ceiling of the frame started to bend under the weight of all the storage on top, so I added 2x2 stiffeners underneath it."),
       I("assets/img/workbench.jpg", "The finished workbench, in use."),
+      I("assets/img/workbench-5-now.jpg", "The workbench today."),
+      P("For soldering, I added an arm with a fan to clear the fumes. Its joints hold their position by screw friction, so I can swing it where I need it. It's not great, but it works for now."),
+      I("assets/img/workbench-fan-arm.jpg", "The screw-friction adjustable fan arm."),
     ],
   },
   {
@@ -554,7 +572,6 @@ window.PROJECTS = [
 // In-progress work, shown under the project catalog. Add a `text` when there's something to say.
 window.IN_PROGRESS = [
   { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
-  { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
   { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Electronics", "Embedded & Software"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
