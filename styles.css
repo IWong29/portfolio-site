@@ -429,7 +429,7 @@ section.block { padding: 100px 0; border-top: 1px solid var(--line); }
 .tool-card .wip-links { margin-top: auto; padding-top: 6px; }
 
 /* Public vs beta portfolio */
-.nav-links .nav-beta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: var(--fs-xs); }
+.nav-links .nav-beta { padding: 8px 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: var(--fs-xs); }
 .nav-beta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .wip-note { margin: 8px 0 0; }
 .wip-locked { position: relative; user-select: none; pointer-events: none; }

@@ -1,9 +1,9 @@
 (() => {
-  // Two views of one site: the public portfolio, and the beta (add ?beta to the URL) that also shows
-  // work in progress. Projects marked beta: true only appear in the beta; in-progress cards are blurred publicly.
-  const BETA = new URLSearchParams(location.search).has("beta");
-  document.body.classList.toggle("is-beta", BETA);
-  const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => BETA || !p.beta), WIP = window.IN_PROGRESS;
+  // Visitors always see the public "Beta Portfolio": in-progress cards blurred, draft projects hidden.
+  // The full working version shows only when previewing locally or with ?preview in the URL (not linked anywhere).
+  const FULL = ["localhost", "127.0.0.1", ""].includes(location.hostname) || new URLSearchParams(location.search).has("preview");
+  document.body.classList.toggle("is-full", FULL);
+  const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => FULL || !p.draft), WIP = window.IN_PROGRESS;
   const app = document.getElementById("app");
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bySlug = (s) => PROJECTS.find((p) => p.slug === s);
@@ -96,11 +96,11 @@
           <div><h2>Projects</h2></div>
         </div>
 
-        <h3 class="subhead reveal">Featured</h3>
+        ${FULL ? `<h3 class="subhead reveal">Featured</h3>
         <div class="featured-row">
           ${featured.length ? featured.map((p) => card(p, true)).join("") : `
             <div class="card featured-empty reveal"><span class="muted">Featured projects coming soon.</span></div>`}
-        </div>
+        </div>` : ""}
 
         <div class="catalog-head reveal">
           <div class="catalog-top">
@@ -127,8 +127,8 @@
         <p class="muted empty-note" id="emptyNote" hidden>No projects match those filters yet.</p>
 
         <h3 class="subhead reveal" id="wipHead" style="margin-top:56px">In progress</h3>
-        ${BETA ? "" : `<p class="muted wip-note reveal">More projects on the way.</p>`}
-        <div class="wip${BETA ? "" : " wip-locked"}" id="wip"${BETA ? "" : ` aria-hidden="true"`}>
+        ${FULL ? "" : `<p class="muted wip-note reveal">More projects on the way.</p>`}
+        <div class="wip${FULL ? "" : " wip-locked"}" id="wip"${FULL ? "" : ` aria-hidden="true"`}>
           ${WIP.map((w) => `
             <div class="card reveal" id="wip-${slugify(w.title)}" data-type="${typeOf(w)}" data-status="${statusOf(w)}" data-tags="${esc((w.tags || []).join("|"))}"><span class="pulse"></span><div>
               <h4>${esc(w.title)}</h4>
@@ -418,10 +418,9 @@
   // Re-clicking the same section link should still scroll there
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute("href") === location.hash) route(); });
 
-  // Top-bar link between the public portfolio and the beta.
-  document.getElementById("navLinks").insertAdjacentHTML("afterbegin", BETA
-    ? `<a href="${location.pathname}#/" class="nav-beta"><span class="dot"></span>Public portfolio</a>`
-    : `<a href="?beta#/" class="nav-beta"><span class="dot"></span>Beta Portfolio</a>`);
+  // Top-bar label: what visitors see is the Beta Portfolio; the full version is marked as a private preview.
+  document.getElementById("navLinks").insertAdjacentHTML("afterbegin",
+    `<span class="nav-beta"><span class="dot"></span>${FULL ? "Full portfolio (private preview)" : "Beta Portfolio"}</span>`);
 
   document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("hashchange", route);
