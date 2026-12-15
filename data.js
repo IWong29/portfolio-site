@@ -94,11 +94,7 @@ window.PROJECTS = [
 
       H("DC-Link Generator"),
       P("In progress. A tool for sizing and generating DC-link capacitor banks for motor drives and inverters, so I don't have to redo the ripple-current and capacitance calculations by hand for every board. Details coming soon."),
-
-      H("Spotify Controller (AI experiment)"),
-      P("An experiment in building an embedded project mostly with AI: a physical controller for Spotify playback. Details coming soon."),
     ],
-    links: [{ label: "Spotify Controller code (GitHub)", url: "https://github.com/IWong29/spotify-controller" }],
   },
   {
     slug: "cassie-foot",
@@ -415,5 +411,6 @@ window.IN_PROGRESS = [
   { title: "Battery Characterization Testbench V1", org: "Personal project · reviving SLA batteries", tags: ["Electronics", "Embedded & Software", "Integration", "Testing & Validation"], date: "2025", text: "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data." },
   { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
   { title: "Rotary Inverted Pendulum", org: "Personal project", date: "2025 – 2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
+  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Embedded & Software"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
