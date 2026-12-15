@@ -485,9 +485,9 @@ window.PROJECTS = [
     cover: "assets/img/catfeeder-assembled.jpg",
     summary:
       "A Raspberry Pi hat that powers and drives a smart cat feeder: dual buck converters from a 20V laptop supply and MOSFET-switched motor and pump outputs. I mentored a friend through designing and building it, from schematic to a working board.",
-    links: [{ label: "Saahil's project page", url: "https://www.saahilmohal.com/r/projects/smart-cat-feeder/" }],
+    links: [{ label: "Full project page", url: "https://www.saahilmohal.com/r/projects/smart-cat-feeder/" }],
     story: [
-      P("My friend Saahil Mohal was building an internet-connected outdoor cat feeder, and I guided him through designing its power board in KiCad. The board is a hat for a Raspberry Pi Zero 2W that powers the Pi and switches the feeder's motor and water pump. It was fabricated, assembled and tested, and it powers the Pi and drives the loads."),
+      P("A friend was building an internet-connected outdoor cat feeder, and I mentored him through designing and building its power board in KiCad. The board is a hat for a Raspberry Pi Zero 2W that powers the Pi and switches the feeder's motor and water pump. It was fabricated, assembled and tested, and it powers the Pi and drives the loads."),
       I2(["assets/img/catfeeder-render.jpg", "3D render of the board."], ["assets/img/catfeeder-assembled.jpg", "The assembled board."]),
 
       H("The board"),
