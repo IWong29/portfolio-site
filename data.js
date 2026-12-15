@@ -81,6 +81,7 @@ window.PROJECTS = [
   {
     // A folder of small AI-assisted tools and experiments. Add each one as an H + P (+ optional L/I) group below.
     slug: "ai-tools",
+    beta: true, // only shown in the beta portfolio until it's ready
     title: "AI Tools & Workflows",
     org: "Personal project · built with Claude",
     date: "2026",

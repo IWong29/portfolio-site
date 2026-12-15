@@ -1,5 +1,9 @@
 (() => {
-  const P = window.PROFILE, PROJECTS = window.PROJECTS, WIP = window.IN_PROGRESS;
+  // Two views of one site: the public portfolio, and the beta (add ?beta to the URL) that also shows
+  // work in progress. Projects marked beta: true only appear in the beta; in-progress cards are blurred publicly.
+  const BETA = new URLSearchParams(location.search).has("beta");
+  document.body.classList.toggle("is-beta", BETA);
+  const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => BETA || !p.beta), WIP = window.IN_PROGRESS;
   const app = document.getElementById("app");
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bySlug = (s) => PROJECTS.find((p) => p.slug === s);
@@ -123,7 +127,8 @@
         <p class="muted empty-note" id="emptyNote" hidden>No projects match those filters yet.</p>
 
         <h3 class="subhead reveal" id="wipHead" style="margin-top:56px">In progress</h3>
-        <div class="wip" id="wip">
+        ${BETA ? "" : `<p class="muted wip-note reveal">More projects on the way.</p>`}
+        <div class="wip${BETA ? "" : " wip-locked"}" id="wip"${BETA ? "" : ` aria-hidden="true"`}>
           ${WIP.map((w) => `
             <div class="card reveal" id="wip-${slugify(w.title)}" data-type="${typeOf(w)}" data-status="${statusOf(w)}" data-tags="${esc((w.tags || []).join("|"))}"><span class="pulse"></span><div>
               <h4>${esc(w.title)}</h4>
@@ -172,7 +177,7 @@
       <div class="wrap">
         <div class="eyebrow reveal">Contact</div>
         <h2 class="reveal">Inquiries</h2>
-        <p class="reveal">Want to discuss technicals, projects, or roles? Feel free to reach out.</p>
+        <p class="reveal">Want to discuss technicals, projects, or roles? Feel free to reach out!</p>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <a class="btn" href="mailto:${esc(P.contact.email)}">Email <span class="arrow">→</span></a>
           <a class="btn" href="${esc(P.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn <span class="arrow">→</span></a>
@@ -412,6 +417,11 @@
   });
   // Re-clicking the same section link should still scroll there
   document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute("href") === location.hash) route(); });
+
+  // Top-bar link between the public portfolio and the beta.
+  document.getElementById("navLinks").insertAdjacentHTML("afterbegin", BETA
+    ? `<a href="${location.pathname}#/" class="nav-beta"><span class="dot"></span>Public portfolio</a>`
+    : `<a href="?beta#/" class="nav-beta"><span class="dot"></span>Beta Portfolio</a>`);
 
   document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("hashchange", route);

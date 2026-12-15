@@ -427,3 +427,10 @@ section.block { padding: 100px 0; border-top: 1px solid var(--line); }
 .tool-card .thumb-empty::before { display: none; }
 .tool-card .thumb-empty span { font: 600 var(--fs-md) var(--mono); color: var(--muted); }
 .tool-card .wip-links { margin-top: auto; padding-top: 6px; }
+
+/* Public vs beta portfolio */
+.nav-links .nav-beta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: var(--fs-xs); }
+.nav-beta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.wip-note { margin: 8px 0 0; }
+.wip-locked { position: relative; user-select: none; pointer-events: none; }
+.wip-locked .card { filter: blur(6px); opacity: .7; }
