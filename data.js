@@ -402,11 +402,11 @@ window.PROJECTS = [
       P("The buck converters on this board are older, simpler parts, and their inductors and capacitors are much bigger than on a modern converter. That's a deliberate tradeoff, and the reasoning is a chain of cause and effect:"),
       L([
         "The 5V rail powers the Pi, so it has to supply a fairly high current.",
-        "At high current, switching losses dominate, and they scale with switching frequency. So a lower switching frequency keeps the converter efficient and cool.",
+        "Every switching transition loses energy, and that loss grows with both the current being switched and how many transitions happen per second. So at high current, a lower switching frequency keeps the converter efficient and cool.",
         "A lower frequency means each switching cycle is longer, so the inductor current and output voltage swing more per cycle: more ripple.",
         "To bring the ripple back down, the inductor and output capacitor have to be bigger. The inductor grows even more because it also has to carry the high DC current without saturating.",
       ]),
-      P("The upside is that slower converters are much more forgiving. Their slower edges tolerate worse layout parasitics, which makes the board easier to lay out, and a good fit for a first board. Their larger packages also integrate the power FET, the oscillator and the frequency compensation, so there are fewer external parts to choose and get wrong."),
+      P("The upside is that these converters are much more forgiving. Their switch turns on and off with slow edges, which is part of why they run at a low frequency, and slow edges tolerate worse layout parasitics. That makes the board easier to lay out and a good fit for a first design. They also integrate the power switch, the oscillator and the frequency compensation, so there are fewer external parts to choose and get wrong."),
 
       H("Bring-up"),
       P("The board was assembled by hand and tested rail by rail before connecting the Pi and the loads."),
