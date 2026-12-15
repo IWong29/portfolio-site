@@ -128,7 +128,7 @@
         </div>
         <p class="muted empty-note" id="emptyNote" hidden>No projects match those filters yet.</p>
 
-        <h3 class="subhead reveal" id="wipHead" style="margin-top:56px">In progress</h3>
+        <h3 class="subhead reveal" id="wipHead" style="margin-top:56px">Coming soon</h3>
         ${FULL ? "" : `<p class="muted wip-note reveal">More projects on the way.</p>`}
         <div class="wip${FULL ? "" : " wip-locked"}" id="wip"${FULL ? "" : ` aria-hidden="true"`}>
           ${WIP.map((w) => `
