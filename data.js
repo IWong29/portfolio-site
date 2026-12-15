@@ -312,7 +312,7 @@ window.PROJECTS = [
       P("The drive controller runs on an ATmega328P, with a buck converter stepping the 12V battery down to 3.3V. It reads the drive button, stop button, emergency-stop radio and ultrasonic sensor and decides whether the car should move. The pedal switch circuit is rerouted to a relay on my board. To keep the firmware simple, the buttons and radio use pin-change interrupts, so only the ultrasonic sensor has to be polled."),
       I(21, "The drive controller schematic."),
       P("I spent about a month designing and redesigning the four-layer board (SIG/GND/GND/SIG), based on research and feedback from Reddit."),
-      I(20, "The drive controller board."),
+      I2([20, "The drive controller board layout."], ["assets/img/gbg-drive-pcb-fab.jpg", "The fabricated drive controller board."]),
 
       H("A remote for the parents"),
       P("The parents needed a way to stop the car from a distance, so I built a radio remote. Both boards use an RFM69HCW radio to talk to each other."),
