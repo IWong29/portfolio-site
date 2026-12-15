@@ -197,6 +197,24 @@
       </a>`;
   }
 
+  // A small, non-clickable card for one tool inside a folder project (e.g. AI Tools & Workflows).
+  function toolCard(t) {
+    const thumb = t.image
+      ? `<div class="thumb" style="--thumb: url('${t.image}')"><img loading="lazy" src="${t.image}" alt="${esc(t.title)}" /></div>`
+      : `<div class="thumb thumb-empty"><span>${esc(t.title)}</span></div>`;
+    return `
+      <div class="pcard tool-card">
+        ${thumb}
+        <div class="body">
+          <div class="meta"><span>${esc(t.status || "")}</span><span>${esc(t.date || "")}</span></div>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.text)}</p>
+          ${t.tags ? `<div class="chips">${t.tags.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
+          ${(t.links || []).length ? `<div class="wip-links">${t.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
+        </div>
+      </div>`;
+  }
+
   /* ---------------- Detail ---------------- */
   // A project page is a story: headings, paragraphs, lists, images and videos in reading order.
   function storyHtml(p) {
@@ -240,6 +258,7 @@
       </section>
 
       <article class="story">${storyHtml(p)}</article>
+      ${p.tools ? `<section class="tools"><div class="grid">${p.tools.map(toolCard).join("")}</div></section>` : ""}
 
       <nav class="pager">
         <a class="card" href="#/project/${prev.slug}"><div class="label">← Previous</div><div class="t">${esc(prev.title)}</div></a>

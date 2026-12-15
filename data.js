@@ -87,29 +87,32 @@ window.PROJECTS = [
     status: "In progress",
     tags: ["Embedded & Software"],
     cover: "assets/img/ai-tools.svg",
+    // Each tool is a small, non-clickable card on the project page. image is optional (a placeholder shows without one).
+    tools: [
+      {
+        title: "DC-Link Generator",
+        date: "2026",
+        status: "In progress",
+        image: null,
+        text: "A Python web tool that designs DC-link capacitor banks for compact PMSM motor controllers. It derates about 35,000 in-stock JLCPCB/LCSC capacitors for DC bias, temperature, ripple and lifetime, sizes real board area from KiCad footprints, and ranks orderable banks by cost, area and height, with a JLC-ready BOM export.",
+        tags: ["Python", "Streamlit", "SQLite", "KiCad"],
+        links: [],
+      },
+      {
+        title: "Spotify Controller",
+        date: "2026",
+        status: "In progress",
+        image: null,
+        text: "An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback, to test how far AI could carry a hardware project from idea to working code.",
+        tags: ["Embedded"],
+        links: [{ label: "GitHub", url: "https://github.com/IWong29/spotify-controller" }],
+      },
+    ],
     summary:
       "A running collection of small tools, scripts and experiments I build with Claude to speed up my hardware engineering: automating tedious design steps, generating starting points, and testing how far AI can take an idea.",
     story: [
       P("Most of my work is hardware, but a lot of the time in a hardware project goes into the tedious stuff around it: sizing components, writing boilerplate firmware, and repeating the same calculations for every new design. I use Claude to build small tools that take that work off my plate, so I can spend more time on the parts that need engineering judgment."),
       P("These aren't big software projects. Each one is a quick, targeted fix for a problem I actually ran into, and together they show how I use AI to work faster and learn new areas. Some are tools I still use, and some are experiments to see where AI helps and where it falls short."),
-
-      H("DC-Link Generator"),
-      P("A Python web tool that picks DC-link capacitor banks for compact PMSM motor controllers, like the ones in robot joint actuators. You enter the effective capacitance, bus voltage and temperature range you need. It searches about 35,000 in-stock JLCPCB/LCSC capacitors and returns ranked banks: the exact part, how many in parallel, total cost, real board area and height, with a BOM ready to order from JLC."),
-      P("The problem is that capacitor labels lie at the operating point. A 10 µF, 100 V ceramic at 48 V keeps only about a third of its rated capacitance, before temperature and tolerance take more. Board area is usually estimated from body size, which ignores pads and keep-out. In a tight actuator, either error means a bank that's too small or a board that doesn't fit."),
-      L([
-        "Derating: DC bias, temperature and tolerance for ceramics; cold-temperature capacitance loss, ripple current, ESR rise and Arrhenius lifetime for electrolytics and polymers.",
-        "Traceable: every number shows where it came from (datasheet, manufacturer curve, estimate or user override) and the working behind it.",
-        "Real footprint: board area from each part's KiCad courtyard (pads plus keep-out) at a selectable IPC-7351 density level.",
-        "Search: checks every part, sizes the bank to whichever limit binds (capacitance, ripple, ESR or lifetime), ranks by an adjustable score, and shows the cost/area/height tradeoffs.",
-        "Data pipeline: downloads the daily JLC catalog and turns messy vendor listings into clean specs in SQLite, flagging any it can't read instead of dropping them.",
-        "Interfaces: a Streamlit app with live filters, interactive plots and CSV/JSON/BOM export, plus a command-line version of the same engine.",
-      ]),
-      P("It has 49 unit tests, including hand-calculated checks. In one reference case, a 48 V bus needing 100 µF effective from −20 to 85 °C takes 43 × 1210 10 µF X7S ceramics for 100.8 µF effective. Testing also caught an unsafe result: electrolytics with no published ripple rating were passing high-ripple requirements as a single part, which I fixed. It runs locally now, and public hosting and DigiKey/Mouser lookups are next."),
-      P("Built with Python, Streamlit, Plotly, pandas, SQLite and KiCad footprint libraries."),
-
-      H("Spotify Controller"),
-      P("An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback. It was a test of how far AI could carry a hardware project from idea to working code."),
-      LK("See the Spotify Controller project", "#/wip/spotify-controller"),
     ],
   },
   {

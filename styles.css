@@ -419,3 +419,11 @@ section.block { padding: 100px 0; border-top: 1px solid var(--line); }
 
 /* Briefly highlight an in-progress card linked to via #/wip/<slug> */
 .wip .card.flash { outline: 2px solid var(--accent, #d97757); outline-offset: 3px; transition: outline-color .6s; }
+
+/* Tool cards inside a folder project: same look as project cards, but not clickable */
+.tools { margin: 8px 0 64px; }
+.tool-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.tool-card .thumb-empty { display: grid; place-items: center; background: var(--bg-2); }
+.tool-card .thumb-empty::before { display: none; }
+.tool-card .thumb-empty span { font: 600 var(--fs-md) var(--mono); color: var(--muted); }
+.tool-card .wip-links { margin-top: auto; padding-top: 6px; }
