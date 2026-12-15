@@ -65,7 +65,7 @@ window.EXPERIENCE_EXTRA = [
 ];
 
 // Tags describe the kind of work. Where it happened (lab, team, personal) lives in each project's header.
-window.FILTERS = ["Mechanical", "Electronics", "Embedded", "Controls", "Integration", "Prototyping & Fabrication", "Manufacturing", "Testing & Validation"];
+window.FILTERS = ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Prototyping & Fabrication", "Manufacturing", "Testing & Validation"];
 
 // Story building blocks for project pages. Write a project as a list of these, in reading order.
 const H = (text) => ({ t: "h", text });                         // section heading
@@ -78,12 +78,35 @@ const V = (src, poster, caption) => ({ t: "video", src, poster, caption }); // l
 
 window.PROJECTS = [
   {
+    // A folder of small AI-assisted tools and experiments. Add each one as an H + P (+ optional L/I) group below.
+    slug: "ai-tools",
+    title: "AI Tools & Workflows",
+    org: "Personal project · built with Claude",
+    date: "2026",
+    status: "In progress",
+    tags: ["Embedded & Software"],
+    cover: "assets/img/ai-tools.svg",
+    summary:
+      "A running collection of small tools, scripts and experiments I build with Claude to speed up my hardware engineering: automating tedious design steps, generating starting points, and testing how far AI can take an idea.",
+    story: [
+      P("Most of my work is hardware, but a lot of the time in a hardware project goes into the tedious stuff around it: sizing components, writing boilerplate firmware, and repeating the same calculations for every new design. I use Claude to build small tools that take that work off my plate, so I can spend more time on the parts that need engineering judgment."),
+      P("These aren't big software projects. Each one is a quick, targeted fix for a problem I actually ran into, and together they show how I use AI to work faster and learn new areas. Some are tools I still use, and some are experiments to see where AI helps and where it falls short."),
+
+      H("DC-Link Generator"),
+      P("In progress. A tool for sizing and generating DC-link capacitor banks for motor drives and inverters, so I don't have to redo the ripple-current and capacitance calculations by hand for every board. Details coming soon."),
+
+      H("Spotify Controller (AI experiment)"),
+      P("An experiment in building an embedded project mostly with AI: a physical controller for Spotify playback. Details coming soon."),
+    ],
+    links: [{ label: "Spotify Controller code (GitHub)", url: "https://github.com/IWong29/spotify-controller" }],
+  },
+  {
     slug: "cassie-foot",
     title: "Cassie Foot Development",
     org: "Research · VIP Cassie Foot team",
     date: "2023 – 2024",
     status: "Completed",
-    tags: ["Electronics", "Mechanical", "Controls", "Embedded", "Integration", "Manufacturing"],
+    tags: ["Electronics", "Mechanical", "Controls", "Embedded & Software", "Integration", "Manufacturing"],
     cover: IMG(47),
     summary:
       "Sensor-rich robot feet for Cassie: custom MEMS tactile sensor PCBs, a Teensy breakout, sealed electronics enclosures, and a study of how to control the foot's tarsal segments.",
@@ -205,7 +228,7 @@ window.PROJECTS = [
     org: "Personal project",
     date: "2023",
     status: "Completed",
-    tags: ["Controls", "Embedded", "Prototyping & Fabrication", "Integration"],
+    tags: ["Controls", "Embedded & Software", "Prototyping & Fabrication", "Integration"],
     cover: IMG(36),
     summary:
       "A ball-and-beam style controller built from scratch: Onshape design, laser-cut and 3D-printed parts, and a hand-written PID loop in Arduino C++. Plus an I2C Wii Nunchuk driver.",
@@ -236,7 +259,7 @@ window.PROJECTS = [
     org: "Outreach",
     date: "2022 – 2023",
     status: "Completed",
-    tags: ["Electronics", "Embedded", "Mechanical", "Prototyping & Fabrication", "Manufacturing", "Integration"],
+    tags: ["Electronics", "Embedded & Software", "Mechanical", "Prototyping & Fabrication", "Manufacturing", "Integration"],
     cover: IMG(10),
     summary:
       "A ride-on car adapted for a toddler with cerebral palsy: new 3D-printed dashboard, large switches, ultrasonic collision detection, and two custom PCBs linked by radio for a parent e-stop.",
@@ -317,7 +340,7 @@ window.PROJECTS = [
     org: "Research · High school",
     date: "2021 – 2022",
     status: "Discontinued",
-    tags: ["Mechanical", "Embedded", "Prototyping & Fabrication", "Integration"],
+    tags: ["Mechanical", "Embedded & Software", "Prototyping & Fabrication", "Integration"],
     cover: IMG(1),
     summary:
       "A multi-DoF robotic arm that picks up a rod and rotates it to a 'safe' angle to minimize torque on the motor shaft, with a pneumatic granular-jamming gripper and a torque load cell.",
@@ -386,12 +409,11 @@ window.PROJECTS = [
 
 // In-progress work, shown under the project catalog. Add a `text` when there's something to say.
 window.IN_PROGRESS = [
-  { title: "Small Motor Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded", "Controls", "Integration", "Testing & Validation"], text: "Characterizing small PMSMs (torque, speed and efficiency maps) with a rotary torque sensor and custom FOC firmware on an ESP32, with an in-house motor driver PCB on the way." },
-  { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
-  { title: "Battery Characterization Testbench V2", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded", "Controls", "Integration", "Manufacturing", "Testing & Validation"], text: "A custom electronic load on an STM32 with precision current sensing, op-amp active control, circuit protection and Ethernet data logging." },
-  { title: "Battery Characterization Testbench V1", org: "Personal project · reviving SLA batteries", tags: ["Electronics", "Embedded", "Integration", "Testing & Validation"], date: "2025", text: "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data." },
-  { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded", "Controls", "Integration"], text: "Details coming soon." },
-  { title: "Rotary Inverted Pendulum", org: "Personal project", date: "2025 – 2026", tags: ["Mechanical", "Embedded", "Controls", "Integration"], text: "Details coming soon." },
-  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Embedded"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
+  { title: "Small Motor Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Characterizing small PMSMs (torque, speed and efficiency maps) with a rotary torque sensor and custom FOC firmware on an ESP32, with an in-house motor driver PCB on the way." },
+  { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
+  { title: "Battery Characterization Testbench V2", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Manufacturing", "Testing & Validation"], text: "A custom electronic load on an STM32 with precision current sensing, op-amp active control, circuit protection and Ethernet data logging." },
+  { title: "Battery Characterization Testbench V1", org: "Personal project · reviving SLA batteries", tags: ["Electronics", "Embedded & Software", "Integration", "Testing & Validation"], date: "2025", text: "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data." },
+  { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
+  { title: "Rotary Inverted Pendulum", org: "Personal project", date: "2025 – 2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
