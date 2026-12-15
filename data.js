@@ -118,7 +118,6 @@ window.PROJECTS = [
   },
   {
     slug: "battery-testbench-v2",
-    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Battery Characterization Testbench V2",
     org: "Personal project",
     date: "2026",
@@ -155,7 +154,6 @@ window.PROJECTS = [
   },
   {
     slug: "rotary-inverted-pendulum",
-    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Rotary Inverted Pendulum",
     org: "Personal project",
     date: "2025 – 2026",
@@ -176,7 +174,6 @@ window.PROJECTS = [
   },
   {
     slug: "small-motor-dyno",
-    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Small Motor Dynamometer",
     org: "Personal project",
     date: "2026",
@@ -193,7 +190,6 @@ window.PROJECTS = [
   },
   {
     slug: "battery-testbench-v1",
-    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Battery Characterization Testbench V1",
     org: "Personal project · reviving SLA batteries",
     date: "2025",
