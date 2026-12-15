@@ -386,8 +386,8 @@ window.PROJECTS = [
     story: [
       I2(["assets/img/workbench-1-table.jpg", "The bare work table."], ["assets/img/workbench-2-frame.jpg", "Frame, pegboard and monitor up."]),
       I2(["assets/img/workbench-3-lights.jpg", "Lights and storage on top."], ["assets/img/workbench-4-night.jpg", "At night."]),
-      P("The top shelf started to sag under the weight of all the storage, so I added 2x2 stiffeners underneath it."),
-      I("assets/img/workbench.jpg", "The workbench, mid-project."),
+      P("The ceiling of the frame started to bend under the weight of all the storage on top, so I added 2x2 stiffeners underneath it."),
+      I("assets/img/workbench.jpg", "The finished workbench, in use."),
     ],
   },
   {
