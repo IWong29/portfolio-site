@@ -105,7 +105,7 @@ window.PROJECTS = [
         status: "In progress",
         image: null,
         text: "An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback, to test how far AI could carry a hardware project from idea to working code.",
-        tags: ["Embedded"],
+        tags: ["Electronics", "Embedded"],
         links: [{ label: "GitHub", url: "https://github.com/IWong29/spotify-controller" }],
       },
     ],
@@ -114,6 +114,100 @@ window.PROJECTS = [
     story: [
       P("Most of my work is hardware, but a lot of the time in a hardware project goes into the tedious stuff around it: sizing components, writing boilerplate firmware, and repeating the same calculations for every new design. I use Claude to build small tools that take that work off my plate, so I can spend more time on the parts that need engineering judgment."),
       P("These aren't big software projects. Each one is a quick, targeted fix for a problem I actually ran into, and together they show how I use AI to work faster and learn new areas. Some are tools I still use, and some are experiments to see where AI helps and where it falls short."),
+    ],
+  },
+  {
+    slug: "battery-testbench-v2",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Battery Characterization Testbench V2",
+    org: "Personal project",
+    date: "2026",
+    status: "In progress",
+    tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Manufacturing", "Testing & Validation"],
+    cover: "assets/img/pcb-board-3d.jpg",
+    summary:
+      "A programmable electronic load for battery discharge testing: linear-mode MOSFET current sinks under analog closed-loop control, an STM32, precision current sensing, active cooling and Ethernet data logging.",
+    story: [
+      P("To characterize a battery properly you need to discharge it on purpose: at a constant current (which you need for an accurate Peukert exponent), at a constant power, or along a load profile. V2 of my testbench is a programmable electronic load built for that. It's designed for packs from 1S to 12S (3 V to 50.4 V) at up to 25 A and 300 W."),
+      I("assets/img/tb2-render.jpg", "The four-layer board, rendered in KiCad."),
+
+      H("Sinking current with a MOSFET"),
+      P("The load is a high-power N-channel MOSFET held in its saturation region, so it acts as a controlled current sink. I chose a planar MOSFET over a modern trench MOSFET on purpose. Trench parts are built for fast switching and low on-resistance, with a high cell density and high gain, which makes them prone to hot spots and thermal runaway when they sit in linear operation (the Spirito effect). A planar part's lower cell density keeps it more stable there."),
+      P("An op-amp drives the gate. The microcontroller's DAC sets the commanded current at one input, and a shunt measuring the actual current closes the loop at the other."),
+
+      H("Sharing current between parallel MOSFETs"),
+      P("One MOSFET can't safely take the whole load, so each channel runs four sinks in parallel. That creates a problem: threshold voltage varies by a volt or more between parts, and it drops as a MOSFET heats up. With a shared gate drive, one MOSFET would take more than its share, get hotter, and take even more."),
+      P("So each MOSFET gets its own op-amp and low-side shunt, and its own inner current loop. A high-side shunt measuring the channel's total current gives an outer loop that keeps the sum where it should be. A divider scales the 0 to 3.3 V DAC signal down to the shunt's millivolt range, so the full DAC range maps onto each sink's share of the current."),
+      I("assets/img/tb2-blocks.jpg", "Floorplan of the board's functional blocks."),
+
+      H("Making the loop stable"),
+      P("I modeled the loop in the frequency domain from the datasheets: the op-amp's open-loop gain, the MOSFET's transconductance, the pole from the gate resistor and the MOSFET's input capacitance, and the current sense amplifier's bandwidth. Transconductance grows with the square root of drain current, so the worst case for stability is at full current."),
+      P("Uncompensated, the loop had negative phase margin, so it would oscillate. A single dominant pole couldn't fix it, because the DC loop gain was too high and the op-amp already has a dominant pole of its own. Instead I used a Type II compensator in the op-amp's feedback: an integrator for zero steady-state error, a zero for phase boost, and a high-frequency pole to roll off noise. In effect it's an analog PI controller."),
+      I2(["assets/img/tb2-type2.jpg", "One sink's control loop with its Type II compensation network."], ["assets/img/tb2-bode.jpg", "Bode plot of the compensated loop."]),
+      P("The first tuning gave about 66° of phase margin, close to a Butterworth response, but with a crossover above 400 kHz. That's right at the current sense amplifier's bandwidth, where my single-pole model of it stops being trustworthy, so I retuned for a crossover near 200 kHz. That doubles the settling time, which the load can easily afford, in exchange for a loop I can actually predict."),
+
+      H("Getting the heat out"),
+      P("At 25 A, the input switch MOSFETs alone need a heatsink path of about 3 °C/W or better to keep their junctions under 150 °C. Because on-resistance rises with temperature, finding that number meant solving an implicit heat equation instead of a single division. A first-pass FEA put a passive heatsink of the right size at roughly 8 to 10 °C/W, so the design uses active cooling: a fan mounted on top of the heatsink, blowing into the fin channels so the air flows straight through them."),
+
+      H("The rest of the board"),
+      P("An STM32G474 runs the test sequences and the DAC setpoints. Data streams out over Ethernet through a W5500, and an INA240 measures current precisely. The board also has reverse-polarity protection on the battery input, thermistors for temperature monitoring and plenty of test points for bring-up."),
+    ],
+  },
+  {
+    slug: "rotary-inverted-pendulum",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Rotary Inverted Pendulum",
+    org: "Personal project",
+    date: "2025 – 2026",
+    status: "In progress",
+    tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration"],
+    cover: "assets/img/pend-ctrl-render.jpg",
+    summary:
+      "A rotary inverted pendulum with my own six-layer motor controller board: an STM32G4, a three-phase gate driver and MOSFET bridge, phase current sensing and encoder feedback.",
+    story: [
+      P("A rotary inverted pendulum balances a free-swinging arm upright by spinning the base it hangs from. It's a classic controls problem, and I'm building mine with my own motor controller instead of an off-the-shelf driver."),
+      I("assets/img/pend-ctrl-render.jpg", "The controller board, rendered in KiCad."),
+
+      H("The controller board"),
+      P("The board is a six-layer design built around an STM32G473. A DRV8305 three-phase gate driver runs a MOSFET bridge, with a 5 mΩ shunt on each phase for current sensing and an INA238 monitoring the bus. A quadrature encoder input reads the pendulum's angle."),
+      P("USB-C with an FT231X USB-to-UART bridge handles programming and logging. A buck converter and a step-down regulator generate the 5 V and 3.3 V rails, and ESD protection sits on the external connectors."),
+      I2(["assets/img/pend-ctrl-top.jpg", "Top view: the three phase outputs (A, B, C) across the top."], ["assets/img/pend-ctrl-layers.jpg", "All copper layers of the layout."]),
+    ],
+  },
+  {
+    slug: "small-motor-dyno",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Small Motor Dynamometer",
+    org: "Personal project",
+    date: "2026",
+    status: "In progress",
+    tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"],
+    cover: "assets/img/dyno-cad.jpg",
+    summary:
+      "A bench dynamometer for characterizing small PMSMs, measuring torque, speed and efficiency maps with a rotary torque sensor and custom FOC firmware on an ESP32.",
+    story: [
+      P("Datasheets for small brushless motors rarely tell you how they actually perform across their operating range. This dynamometer measures it directly: torque, speed and efficiency maps from a rotary torque sensor, with custom field-oriented control firmware on an ESP32. An in-house motor driver PCB is on the way."),
+      I("assets/img/dyno-cad.jpg", "Work-in-progress CAD of the dyno bench."),
+      I2(["assets/img/dyno-absorber.jpg", "The absorber actuator, which loads the motor under test."], ["assets/img/dyno-bench.jpg", "The bench setup at home."]),
+    ],
+  },
+  {
+    slug: "battery-testbench-v1",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Battery Characterization Testbench V1",
+    org: "Personal project · reviving SLA batteries",
+    date: "2025",
+    status: "In progress",
+    tags: ["Electronics", "Embedded & Software", "Integration", "Testing & Validation"],
+    cover: "assets/img/tb1-render.jpg",
+    summary:
+      "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data.",
+    story: [
+      P("I had a stack of scavenged sealed lead-acid batteries and some custom Li-ion packs, and no way to tell which were still worth using. V1 of my testbench answers that by discharging each battery through power resistors and logging the voltage, then fitting discharge, power and capacity curves to the data."),
+      I("assets/img/tb1-render.jpg", "The testbench board, rendered in KiCad."),
+      P("An NMOS switches the battery across the load resistor, and a resistor divider with a filter capacitor scales the battery voltage down into the Arduino's ADC. A Raspberry Pi collects the readings."),
+      I2(["assets/img/tb1-circuit.jpg", "The measurement circuit: an NMOS-switched load and a filtered divider into the ADC."], ["assets/img/tb1-bench.jpg", "Testing a pack on the bench."]),
+      P("V1 showed me what I actually needed, which became Testbench V2: precise constant-current and constant-power control instead of a fixed resistor."),
     ],
   },
   {
@@ -134,11 +228,13 @@ window.PROJECTS = [
       H("A foot that can feel"),
       P("The centerpiece was a soft tactile sensor. I designed a four-layer board (SIG/PWR/GND/SIG) with MEMS barometric pressure sensors embedded in it, each with its own decoupling capacitor and bus pull-ups. Every sensor had the same hardware address, so each one goes through an I2C multiplexer before joining the main bus. I leaned on research papers about similar sensors for the design."),
       I(42, "The tactile sensor board layout."),
+      I("assets/img/cassie-i2c-mux.jpg", "The I2C multiplexer that gives each same-address sensor its own channel."),
       P("When the boards came back, a few M.S. students and I assembled them with solder paste, stencils and a reflow oven. Then we cast silicone over them in molds, so the pressure sensors read contact through a soft skin."),
       I(44, "The finished tactile sensors placed in the foot."),
 
       H("Cleaning up the electronics"),
       P("The prototype wiring needed to become something we could actually test with, so I consolidated the Teensy electronics onto a simple two-layer breakout board. The Teensy is in the system because the Raspberry Pi has no ADCs or hardware capacitive sensing. It reads acoustic and capacitive data from the foot, runs an FFT to pull out features, and passes them over I2C to the Pi's live terrain classification model."),
+      I("assets/img/cassie-teensy-proto.jpg", "The prototype Teensy wiring on a protoboard, before the breakout."),
       I2([45, "The Teensy breakout board."], [43, "Breakout layout: power from the Pi's 5V pin, with optional I2C pull-up pads."]),
 
       H("Sealing it up"),
@@ -155,6 +251,7 @@ window.PROJECTS = [
       I(38, "The enclosures on Cassie's shin, before the design change."),
       P("For the new location I designed stacked mounts in SolidWorks, one platform per component on standoffs. Cutouts hold the glands from the old design, so the multicore cables running up from the foot are anchored and the connections on the Teensy and Pi don't take the strain while Cassie walks."),
       I2([46, "The new top-mounted stack in SolidWorks."], [47, "Mounted on Cassie, wired to a sensorized foot."]),
+      I("assets/img/cassie-leg-wiring.jpg", "Wiring the foot's sensor cables up Cassie's leg."),
 
       H("Controlling the toes"),
       P("In Fall 2023 I also took on hardware for the foot's control system. The foot has linkages to 'tarsal segments' that can clamp down on the ground when needed, and the question was which control approach the hardware could support: impedance or admittance control for a compliant foot, low-level torque control, or force control. After my balance beam project, it was a chance to go much deeper into controls."),
@@ -166,6 +263,7 @@ window.PROJECTS = [
         "Measuring position: tapping the servo's internal potentiometer, DC motors with quadrature encoders, or potentiometers in the tarsal hinge.",
         "Choosing a motor: settle the linkage design, decide the maximum tarsal force, work back through the linkage to the torque the motor needs, then find a motor whose torque-speed curve delivers it fast enough.",
       ]),
+      I("assets/img/cassie-tarsal-ctrl.jpg", "A tarsal motor controller board I laid out: an ATtiny84 with an encoder port, a motor driver header and a connection to the Pi."),
       V("assets/tarsal-mosfet-test.mov", IMG(48), "Testing whether varying the PWM signal on a P-channel MOSFET's gate can predictably limit servo current, and with it the stall torque. The idea came from my GoBabyGo motor experiments."),
       P("We landed on a servo with integrated torque control for low-level torque control, with Hall-effect current feedback. It was the part of the project where I learned and contributed the most."),
     ],
@@ -187,7 +285,7 @@ window.PROJECTS = [
       P("Part of the device is made from plastic tubing that has to be faced on a lathe, and thin tubing doesn't stay round when you clamp it. I designed an adjustable, lockable jig that holds the tube's circular profile while it's cut."),
       I(51, "The jig modeled in SolidWorks."),
       P("It combines several processes: 3D-printed Onyx, milled Delrin, lathed pins, and a lathe-centering nut."),
-      I(50, "The finished jig."),
+      I2([50, "The finished jig."], ["assets/img/mct-delrin.jpg", "A milled Delrin piece of the jig with a lathed pin."]),
 
       H("A stage for the parts"),
       P("I also designed the acetal stage subassembly that holds and rotates parts during a scan. A modular attachment on top lets parts of different heights sit at the center of the magnetic field."),
@@ -232,10 +330,11 @@ window.PROJECTS = [
       P("On the avionics side of the 2024 launch, I worked on the flight computer's boards: reviewing schematics, laying out, assembling and testing."),
       H("Power board"),
       P("I reviewed the schematic and laid out the components for the flight computer's power board, which uses several buck converters. A teammate then routed it."),
-      I(58, "The power board layout, rendered in Altium."),
+      I2([58, "The power board layout, rendered in Altium."], ["assets/img/gtxr-power-fab.jpg", "The fabricated power board."]),
       H("DAQ board"),
       P("I assembled the data acquisition board and brought it up, checking voltages and continuity under the microscope and with a DMM, then confirming it talked over I2C."),
-      I(59, "The assembled DAQ board."),
+      I2(["assets/img/gtxr-daq-front.jpg", "The bare DAQ board."], [59, "The assembled DAQ board."]),
+      I("assets/img/gtxr-daq-microscope.jpg", "Checking solder joints under the microscope."),
     ],
   },
   {
@@ -345,6 +444,7 @@ window.PROJECTS = [
       H("Reverse engineering it"),
       P("I took apart how the original button works and rebuilt it in Onshape, then printed and tested prototypes until the new button matched the original's feel, travel and dimensions."),
       I2([6, "The printed switch, modeled in Onshape."], [5, "Exploded view: cap, plunger, tactile switch, switch mount, housing and base."]),
+      I("assets/img/jellybean-printed.jpg", "The finished 3D-printed switch."),
       H("Getting it into classrooms"),
       P("A design only helps if people can build it, so I wrote manufacturing and assembly instructions and trained other students to make the buttons. The new switch works the same as the original for a small fraction of the cost, and the designs went out across the school system so special-needs classrooms could make their own."),
       YT("Lbi5giaXA0E", "Demonstration video from the Disabilities Service Board."),
@@ -364,11 +464,12 @@ window.PROJECTS = [
       P("My STEM magnet high school required two years of independent research. I chose to build a robotic arm that could pick up a rod and rotate it to a 'safe' angle, minimizing the torque a heavy load puts on the motor shaft. I didn't know CAD, 3D printing or electronics when I started, so I taught myself all of it along the way."),
       H("The arm"),
       P("The central motor connects through a shaft coupler to a torque load cell, then to the gripper. The gripper is a granular jamming gripper: a bag of granules that flows around an object, then locks rigid when a vacuum pulls the air out. Pneumatically it's a Venturi vacuum, a solenoid valve and an air compressor."),
-      I(1, "The arm, load cell and jamming gripper."),
+      I2([1, "The arm, load cell and jamming gripper."], ["assets/img/arm-overview.jpg", "The full setup, with the air compressor for the pneumatics."]),
       I2([4, "The mount and gripper, designed in Onshape."], [3, "Calibrating the torque load cell."]),
       P("I calibrated the load cell in both directions to account for hysteresis, checking readings with both the Arduino and a multimeter."),
       H("The electronics"),
       P("An Arduino runs everything, with two L298N motor drivers and a load cell amplifier. The gripper kept leaking, so I switched to a vacuum pump driven by a relay module I built myself."),
+      I("assets/img/arm-relay.jpg", "The relay module I built to drive the vacuum pump."),
       I(2, "The electronics."),
       H("What I took from it"),
       P("I didn't finish the arm, mostly because of hardware problems and running out of time. I kept working on it over winter and summer breaks for a while before discontinuing it. Many of those problems make sense to me now, like motor driver current limits and sealing a pneumatic system, and they taught me a lot of best practices the hard way."),
@@ -466,12 +567,8 @@ window.PROJECTS = [
 
 // In-progress work, shown under the project catalog. Add a `text` when there's something to say.
 window.IN_PROGRESS = [
-  { title: "Small Motor Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Characterizing small PMSMs (torque, speed and efficiency maps) with a rotary torque sensor and custom FOC firmware on an ESP32, with an in-house motor driver PCB on the way." },
   { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
-  { title: "Battery Characterization Testbench V2", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Manufacturing", "Testing & Validation"], text: "A custom electronic load on an STM32 with precision current sensing, op-amp active control, circuit protection and Ethernet data logging." },
-  { title: "Battery Characterization Testbench V1", org: "Personal project · reviving SLA batteries", tags: ["Electronics", "Embedded & Software", "Integration", "Testing & Validation"], date: "2025", text: "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data." },
   { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
-  { title: "Rotary Inverted Pendulum", org: "Personal project", date: "2025 – 2026", tags: ["Mechanical", "Embedded & Software", "Controls", "Integration"], text: "Details coming soon." },
-  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Embedded & Software"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
+  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Electronics", "Embedded & Software"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
