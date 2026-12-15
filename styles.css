@@ -413,3 +413,6 @@ section.block { padding: 100px 0; border-top: 1px solid var(--line); }
 .tl-photo figcaption { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: calc(100% - 16px); padding: 3px 8px; border-radius: 6px; background: rgba(0, 0, 0, .7); color: #fff; font-size: var(--fs-xs); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .tl-photo:hover figcaption, .tl-photo:focus-within figcaption { opacity: 1; pointer-events: auto; }
 .tl-photo figcaption a { color: inherit; text-decoration: underline; }
+.wip-links { margin-top: 10px; display: flex; gap: 14px; font-size: var(--fs-sm); }
+.wip-links a { color: var(--accent); font-weight: 600; }
+.wip-links a:hover { text-decoration: underline; }

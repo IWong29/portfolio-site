@@ -128,6 +128,7 @@
               <h4>${esc(w.title)}</h4>
               <p>${esc([w.org.replace(/^Personal project( · )?/, ""), w.date].filter(Boolean).map((s) => s[0].toUpperCase() + s.slice(1)).join(" · "))}${(w.org.replace(/^Personal project( · )?/, "") || w.date) && w.text ? ". " : ""}${esc(w.text || "")}</p>
               ${w.tags ? `<div class="chips">${w.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+              ${w.links ? `<div class="wip-links">${w.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
             </div></div>`).join("")}
         </div>
       </div>

@@ -11,7 +11,7 @@ window.PROFILE = {
   degree: "Bachelor of Science in Mechanical Engineering",
   grad: "Expected Graduation May 2028",
   mission:
-    "I like building robots and machines from start to finish, working across the whole hardware stack, from mechanical and electronics design to controls and firmware. I enjoy using first principles and analysis to drive a design, then getting real hardware in hand to test it. I'm always starting new projects and honing new skills along the way. More than anything, I want to understand how the world around me is designed and built, and to build some of it myself.",
+    "I like building robots and machines from start to finish, owning the whole hardware stack, from mechanical and electronics design to controls and firmware. I enjoy using first principles and analysis to drive a design, then getting real hardware in hand to test it. I'm always starting new projects and honing new skills along the way. More than anything, I want to understand how the world around me is designed and built, and to build some of it myself.",
   interests: {
     "Engineering": ["Mechanical Design", "Electronics Design", "Controls", "Manufacturing, Testing, & Validation"],
     "Industry": ["Dynamic Robotics", "Space", "Product Design", "Equipment and Devices"],
@@ -392,6 +392,6 @@ window.IN_PROGRESS = [
   { title: "Battery Characterization Testbench V1", org: "Personal project · reviving SLA batteries", tags: ["Electronics", "Embedded", "Integration", "Testing & Validation"], date: "2025", text: "Capacity testing scavenged SLA and custom Li-ion packs with a custom PCBA, an Arduino ADC, a Raspberry Pi and power resistors, then fitting discharge, power and capacity curves to the data." },
   { title: "Wind Turbine with MPPT Control", org: "Personal project", date: "2026", tags: ["Mechanical", "Embedded", "Controls", "Integration"], text: "Details coming soon." },
   { title: "Rotary Inverted Pendulum", org: "Personal project", date: "2025 – 2026", tags: ["Mechanical", "Embedded", "Controls", "Integration"], text: "Details coming soon." },
-  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Embedded"], text: "Details coming soon." },
+  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Embedded"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
