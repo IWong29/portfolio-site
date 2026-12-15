@@ -94,7 +94,18 @@ window.PROJECTS = [
       P("These aren't big software projects. Each one is a quick, targeted fix for a problem I actually ran into, and together they show how I use AI to work faster and learn new areas. Some are tools I still use, and some are experiments to see where AI helps and where it falls short."),
 
       H("DC-Link Generator"),
-      P("In progress. A tool for sizing and generating DC-link capacitor banks for motor drives and inverters, so I don't have to redo the ripple-current and capacitance calculations by hand for every board. Details coming soon."),
+      P("A Python web tool that picks DC-link capacitor banks for compact PMSM motor controllers, like the ones in robot joint actuators. You enter the effective capacitance, bus voltage and temperature range you need. It searches about 35,000 in-stock JLCPCB/LCSC capacitors and returns ranked banks: the exact part, how many in parallel, total cost, real board area and height, with a BOM ready to order from JLC."),
+      P("The problem is that capacitor labels lie at the operating point. A 10 µF, 100 V ceramic at 48 V keeps only about a third of its rated capacitance, before temperature and tolerance take more. Board area is usually estimated from body size, which ignores pads and keep-out. In a tight actuator, either error means a bank that's too small or a board that doesn't fit."),
+      L([
+        "Derating: DC bias, temperature and tolerance for ceramics; cold-temperature capacitance loss, ripple current, ESR rise and Arrhenius lifetime for electrolytics and polymers.",
+        "Traceable: every number shows where it came from (datasheet, manufacturer curve, estimate or user override) and the working behind it.",
+        "Real footprint: board area from each part's KiCad courtyard (pads plus keep-out) at a selectable IPC-7351 density level.",
+        "Search: checks every part, sizes the bank to whichever limit binds (capacitance, ripple, ESR or lifetime), ranks by an adjustable score, and shows the cost/area/height tradeoffs.",
+        "Data pipeline: downloads the daily JLC catalog and turns messy vendor listings into clean specs in SQLite, flagging any it can't read instead of dropping them.",
+        "Interfaces: a Streamlit app with live filters, interactive plots and CSV/JSON/BOM export, plus a command-line version of the same engine.",
+      ]),
+      P("It has 49 unit tests, including hand-calculated checks. In one reference case, a 48 V bus needing 100 µF effective from −20 to 85 °C takes 43 × 1210 10 µF X7S ceramics for 100.8 µF effective. Testing also caught an unsafe result: electrolytics with no published ripple rating were passing high-ripple requirements as a single part, which I fixed. It runs locally now, and public hosting and DigiKey/Mouser lookups are next."),
+      P("Built with Python, Streamlit, Plotly, pandas, SQLite and KiCad footprint libraries."),
 
       H("Spotify Controller"),
       P("An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback. It was a test of how far AI could carry a hardware project from idea to working code."),
