@@ -375,6 +375,45 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: "cat-feeder-power-board",
+    title: "Smart Cat Feeder Power Board",
+    org: "Personal project · mentoring a friend",
+    date: "2025",
+    status: "Completed",
+    tags: ["Electronics", "Integration", "Testing & Validation"],
+    cover: "assets/img/catfeeder-assembled.jpg",
+    summary:
+      "A Raspberry Pi hat that powers and drives a smart cat feeder: dual buck converters from a 20V laptop supply and MOSFET-switched motor and pump outputs. I guided a friend through designing it, from schematic to a working board.",
+    links: [{ label: "Saahil's project page", url: "https://www.saahilmohal.com/r/projects/smart-cat-feeder/" }],
+    story: [
+      P("My friend Saahil Mohal was building an internet-connected outdoor cat feeder, and I guided him through designing its power board in KiCad. The board is a hat for a Raspberry Pi Zero 2W that powers the Pi and switches the feeder's motor and water pump. It was fabricated, assembled and tested, and it powers the Pi and drives the loads."),
+      I2(["assets/img/catfeeder-render.jpg", "3D render of the board."], ["assets/img/catfeeder-assembled.jpg", "The assembled board."]),
+
+      H("The board"),
+      L([
+        "Power: a 20V input from a repurposed laptop supply, with two buck converters making 12V for the DC motor and 5V for the water pump and the Pi.",
+        "Switching: logic-level MOSFETs, so the Pi's 3.3V GPIO can switch the motor and pump directly.",
+        "Protection: flyback diodes across the inductive loads to clamp the kickback when they turn off.",
+        "Process: component selection, footprint assignment, layout and fabrication, all in KiCad.",
+      ]),
+      I2(["assets/img/catfeeder-schematic.jpg", "The power board schematic."], ["assets/img/catfeeder-layout.jpg", "The PCB layout."]),
+
+      H("Why the big, old-school bucks"),
+      P("The buck converters on this board are older, simpler parts, and their inductors and capacitors are much bigger than on a modern converter. That's a deliberate tradeoff, and the reasoning is a chain of cause and effect:"),
+      L([
+        "The 5V rail powers the Pi, so it has to supply a fairly high current.",
+        "At high current, switching losses dominate, and they scale with switching frequency. So a lower switching frequency keeps the converter efficient and cool.",
+        "A lower frequency means each switching cycle is longer, so the inductor current and output voltage swing more per cycle: more ripple.",
+        "To bring the ripple back down, the inductor and output capacitor have to be bigger. The inductor grows even more because it also has to carry the high DC current without saturating.",
+      ]),
+      P("The upside is that slower converters are much more forgiving. Their slower edges tolerate worse layout parasitics, which makes the board easier to lay out, and a good fit for a first board. Their larger packages also integrate the power FET, the oscillator and the frequency compensation, so there are fewer external parts to choose and get wrong."),
+
+      H("Bring-up"),
+      P("The board was assembled by hand and tested rail by rail before connecting the Pi and the loads."),
+      I("assets/img/catfeeder-bare.jpg", "The bare board, ready for soldering."),
+    ],
+  },
+  {
     slug: "workbench",
     title: "Engineering Workbench",
     org: "Personal project",
