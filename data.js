@@ -594,7 +594,7 @@ window.PROJECTS = [
       I("assets/img/spotify-enclosure.jpg", "Enclosure CAD: a two-part printed case with the four touch pads on the lid and a window for the status LED."),
 
       H("The enclosure"),
-      P("The enclosure CAD, on the other hand, is where AI earned its keep. Claude generated it, and with some prompting and a few rounds of revision it was done. The four raised bosses on top are the touch pads. It saved me time and real engineering hours on the touch enclosure. Claude Code can also slice the model and send it straight to the printer, which makes rapid prototyping a lot faster."),
+      P("The enclosure CAD, on the other hand, is where AI earned its keep. Claude generated it, and with some prompting and a few rounds of revision it was done. The four raised bosses on top are the touch pads. AI CAD is slower than doing it myself, but that's fine: it saved me hands-on hours, because I can let it run while I work on the hardware. Claude Code can also slice the model and send it straight to the printer, which makes rapid prototyping a lot faster."),
       I2(["assets/img/spotify-cad-exploded.jpg", "Exploded view: lid with the four touch pads, the Rev A board, and the base."], ["assets/img/spotify-cad-assembled.jpg", "The assembled enclosure, with the USB-C port on the side."]),
 
       H("Where it stands"),
