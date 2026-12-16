@@ -356,7 +356,39 @@ window.PROJECTS = [
 
       H("Keeping it in resonance"),
       P("On the automation side, I worked on a PID controller that calibrates a variable capacitor at startup, so the circuit stays in series resonance even as the frequency changes and the dielectric degrades. I got the equipment running and experimented with input filtering and the software design."),
+      I("assets/img/mct-calibration-loop.jpg", "The calibration loop: a Python script on the PC steps the motor that turns the variable capacitor through a Phidget driver, and reads the induced EMF from the magnetometer coil through a Digilent ADP."),
       P("Working around machinists taught me a lot of practical DfM and DfA for metals and machined parts, and how to choose materials for the job."),
+    ],
+  },
+  {
+    slug: "dsif-gantry",
+    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
+    title: "Dual-Sided Incremental Forming Gantry",
+    org: "Research · Advanced Manufacturing Pilot Facility",
+    date: "2025",
+    status: "In progress",
+    tags: ["Mechanical", "Manufacturing"],
+    cover: "assets/img/dsif-gantry-cad.jpg",
+    summary:
+      "Sizing and concept design for a gantry that holds one forming tool against a KUKA arm for dual-sided incremental sheet forming: a delta and a Cartesian option, compared on forming loads, actuators and cost.",
+    story: [
+      P("Incremental sheet forming shapes sheet metal with a small rounded tool that moves over it in passes, so complex parts can be made without custom dies. In dual-sided incremental forming (DSIF), two opposing tools pinch the sheet, which forms better and avoids springback and plate bending, but parts still take several tries of parameter tuning to come out accurate. The lab's goal is a first-pass accurate part through closed-loop, online correction of the process."),
+      P("My piece was the hardware: a gantry carrying one toolhead, working against an opposing toolhead on the lab's 6-DoF KUKA arm, with room for the sensors (forces, full-field strain and temperature) and computing that online correction needs."),
+      I("assets/img/dsif-approach.jpg", "The plan: FEA of the forming process sets the loads, the loads size the actuators and structure, and the finished gantry carries the sensing and computing for closed-loop correction."),
+
+      H("Starting from the loads"),
+      P("There's little experimental forming-force data in the literature, so the requirements came from FEA of a complete forming process. Those forces set the stepper motors, screw actuators and structure. I looked at how existing machines do it (Figur's G15, Machina Labs' dual robot arms, and Northwestern's parallel-robot cell) and wrote a calculator that converts motor torque into screw thrust for sizing."),
+
+      H("Option 1: a delta gantry"),
+      P("Like a delta 3D printer: the forming forces split across three vertical actuators, so it's horizontally compact and might be cheaper. I mapped actuator utilization across a 1 ft workspace in MATLAB. With 0.6 m arms and a 5 kN, 5 kN, −50 kN load, utilization peaked around 50%, and that's too close given the manufacturer's recommended 3× safety factor, even before counting the arms' own weight. The roller screws it needs run about $2,600 each for 91 kN, roughly 3× the cost of the Cartesian Z axis, and the spherical bearings would take a lot of stress."),
+      I("assets/img/dsif-delta-utilization.jpg", "Peak actuator utilization over the delta's X-Y workspace."),
+
+      H("Option 2: a Cartesian gantry"),
+      P("The forming forces split between X, Y and Z, and the stress path runs all the way to ground through braked casters. X and Y each use two steppers (24 N·m total) on two ball screws (20.9 kN thrust), so the screws are the bottleneck, which is fine with torque limiting in software. Z uses a high-torque geared stepper (56.5 N·m) on a roller screw rated for 91.6 kN. All of those numbers are before the 2–3× safety factor the manufacturers recommend."),
+      I2(["assets/img/dsif-gantry-cad.jpg", "Early CAD of the Cartesian gantry."], ["assets/img/dsif-z-frame.jpg", "A mockup of the Z-axis frame."]),
+
+      H("Where it stands"),
+      P("I presented both options at a design review with a tentative EBOM for each, and wrote the gantry up as a research proposal. The final design and structural validation are still to do."),
     ],
   },
   {
@@ -704,5 +736,4 @@ window.PROJECTS = [
 // In-progress work, shown under the project catalog. Add a `text` when there's something to say.
 window.IN_PROGRESS = [
   { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
-  { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
