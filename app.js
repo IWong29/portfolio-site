@@ -200,7 +200,7 @@
       <a class="pcard reveal${big ? " featured" : ""}" href="#/project/${p.slug}" data-type="${typeOf(p)}" data-status="${statusOf(p)}" data-tags="${esc(p.tags.join("|"))}">
         <div class="thumb" style="--thumb: url('${p.cover}')"><img loading="lazy" src="${p.cover}" alt="${esc(p.title)}" /></div>
         <div class="body">
-          <div class="meta"><span>${esc(p.org)}</span><span>${esc(p.date)}</span></div>
+          <div class="meta"><span>${p.org === "Personal project" ? "" : esc(p.org)}</span><span>${esc(p.date)}</span></div>
           <div class="badges">${badge(p)}<span class="status s-type">${esc(typeOf(p))}</span></div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.summary)}</p>
