@@ -201,7 +201,7 @@
         <div class="thumb" style="--thumb: url('${p.cover}')"><img loading="lazy" src="${p.cover}" alt="${esc(p.title)}" /></div>
         <div class="body">
           <div class="meta"><span>${esc(p.org)}</span><span>${esc(p.date)}</span></div>
-          ${badge(p)}
+          <div class="badges">${badge(p)}<span class="status s-type">${esc(typeOf(p))}</span></div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.summary)}</p>
           <div class="chips">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
