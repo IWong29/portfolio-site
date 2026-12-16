@@ -208,13 +208,14 @@ window.PROJECTS = [
       "A bench dyno for small BLDC motors built around a 1 N·m Kyowa torque sensor, with a hand-wound surplus absorber under FOC on an ESP32 and my own torque readout front end.",
     story: [
       P("Datasheets for small brushless motors rarely tell you how they actually perform, so I'm building a dyno to measure it. It's built around a 1 N·m Kyowa TP-10KCE torque sensor. (There's also a big dyno with a 30 N·m sensor for larger motors, but that one's paused.)"),
-      I("assets/img/dyno-cad.jpg", "Work-in-progress CAD of the dyno bench."),
+      I("assets/img/dyno-cad-v2.jpg", "Current CAD of the dyno bench, with the absorber actuator assembly (top left)."),
 
       H("A readout for the torque sensor"),
       P("Nov 3: the Kyowa has no built-in readout, so the first job was building one. It's a ratiometric bridge measurement on an ADS1220, with remote sense run over Ethernet twisted pairs, one function per pair. A differential RC filter (1 kΩ + 15 nF) keeps pickup from the motor driver from aliasing into the ADC."),
 
       H("The absorber"),
       P("The absorber is a surplus BEI Kimco frameless BLDC with no datasheet. I hand-wound it 12N14P, dLRK, series, star terminated. The 5 mm-bore bearings turned out to be a hand-push transition fit, so no heating needed."),
+      I("assets/img/dyno-absorber-cad.jpg", "The absorber actuator assembly in CAD, with its encoder backshell."),
       P("To fix it up and package it, I prototyped a printed bearing puller for pressing the bearing on and off the shaft."),
       I2(["assets/img/dyno-bei-motor.jpg", "The surplus BEI Kimco frameless rotor/stator set (0413-002Z / 0313-003) from eBay."], ["assets/img/dyno-bearing-puller.jpg", "The 3D-printed bearing puller I prototyped for it."]),
       I2(["assets/img/dyno-absorber.jpg", "The absorber actuator, which loads the motor under test."], ["assets/img/dyno-bench.jpg", "The bench setup at home."]),
@@ -341,13 +342,13 @@ window.PROJECTS = [
 
       H("Jigs and tooling"),
       P("Part of the device is made from plastic tubing that has to be faced on a lathe, and thin tubing doesn't stay round when you clamp it. I designed an adjustable, lockable jig that holds the tube's circular profile while it's cut."),
-      I(51, "The jig modeled in SolidWorks."),
+      I2([51, "The jig modeled in SolidWorks."], ["assets/img/mct-jig-cad.jpg", "The jig assembly, rendered on white."]),
       P("It combines several processes: 3D-printed Onyx, milled Delrin, lathed pins, and a lathe-centering nut."),
       I2([50, "The finished jig."], ["assets/img/mct-delrin.jpg", "A milled Delrin piece of the jig with a lathed pin."]),
 
       H("A stage for the parts"),
       P("I also designed the acetal stage subassembly that holds and rotates parts during a scan. A modular attachment on top lets parts of different heights sit at the center of the magnetic field."),
-      I(52, "The stage subassembly (grey, right)."),
+      I2([52, "The stage subassembly (grey, right)."], ["assets/img/mct-stage-cad.jpg", "The stage parts on their own."]),
 
       H("Keeping it in resonance"),
       P("On the automation side, I worked on a PID controller that calibrates a variable capacitor at startup, so the circuit stays in series resonance even as the frequency changes and the dielectric degrades. I got the equipment running and experimented with input filtering and the software design."),
@@ -653,11 +654,12 @@ window.PROJECTS = [
     story: [
       I2(["assets/img/workbench-1-table.jpg", "The bare work table."], ["assets/img/workbench-2-frame.jpg", "Frame, pegboard and monitor up."]),
       I2(["assets/img/workbench-3-lights.jpg", "Lights and storage on top."], ["assets/img/workbench-4-night.jpg", "At night."]),
+      I("assets/img/workbench-printed-parts.jpg", "Parts I designed and printed for it: pegboard holders for my multimeter, calipers, pliers, hex keys, a bin and wire, plus the light brackets and a parts tray."),
       P("The ceiling of the frame started to bend under the weight of all the storage on top, so I added 2x2 stiffeners underneath it."),
       I("assets/img/workbench.jpg", "The finished workbench, in use."),
       I("assets/img/workbench-5-now.jpg", "The workbench today."),
       P("For soldering, I added an arm with a fan to clear the fumes. Its joints hold their position by screw friction, so I can swing it where I need it. It's not great, but it works for now."),
-      I("assets/img/workbench-fan-arm.jpg", "The screw-friction adjustable fan arm."),
+      I2(["assets/img/workbench-fan-arm.jpg", "The screw-friction adjustable fan arm."], ["assets/img/workbench-fan-arm-cad.jpg", "The fan arm in CAD."]),
     ],
   },
   {
