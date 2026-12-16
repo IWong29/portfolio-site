@@ -104,7 +104,7 @@ window.PROJECTS = [
         date: "2026",
         status: "In progress",
         image: null,
-        text: "A one-tap Spotify rewind/skip for the steering wheel. I tried having Claude drive KiCad for the layout and routing; it was a disaster, so I did the board myself. A useful lesson in where AI helps and where it doesn't.",
+        text: "A one-tap Spotify rewind/skip for the car. I tried having Claude drive KiCad for the layout and routing; it was a disaster, so I did the board myself. A useful lesson in where AI helps and where it doesn't.",
         tags: ["Electronics", "Embedded"],
         links: [{ label: "GitHub", url: "https://github.com/IWong29/spotify-controller" }],
       },
@@ -560,14 +560,14 @@ window.PROJECTS = [
   },
   {
     slug: "spotify-controller",
-    title: "Steering Wheel Spotify Controller",
+    title: "Spotify Controller",
     org: "Personal project",
     date: "Nov 2026 – ongoing",
     status: "In progress",
     tags: ["Electronics", "Embedded & Software", "Integration"],
     cover: "assets/img/spotify-controller.svg",
     summary:
-      "A one-tap 15-second rewind or skip for Spotify from the steering wheel: a standalone LTE device with capacitive-touch pads in its enclosure that calls Spotify's API directly. Board fabbed, parts on the way.",
+      "A one-tap 15-second rewind or skip for Spotify in the car: a standalone LTE device with capacitive-touch pads in its enclosure that calls Spotify's API directly. Board fabbed, parts on the way.",
     links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }],
     story: [
       P("I practice singing in the car, and I wanted to rewind or skip 15 seconds in Spotify with one tap, without digging through CarPlay menus or waiting on Siri. It sounds like a button. It turned out to drag in TLS, cellular RF, capacitive sensing and automotive power."),
