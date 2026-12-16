@@ -104,7 +104,7 @@ window.PROJECTS = [
         date: "2026",
         status: "In progress",
         image: null,
-        text: "An experiment in building an embedded project mostly with Claude: a physical controller for Spotify playback, to test how far AI could carry a hardware project from idea to working code.",
+        text: "A one-tap Spotify rewind/skip for the steering wheel. I tried having Claude drive KiCad for the layout and routing; it was a disaster, so I did the board myself. A useful lesson in where AI helps and where it doesn't.",
         tags: ["Electronics", "Embedded"],
         links: [{ label: "GitHub", url: "https://github.com/IWong29/spotify-controller" }],
       },
@@ -168,7 +168,7 @@ window.PROJECTS = [
     summary:
       "An inverted pendulum balanced on a rotating arm, driven by a rewound drone motor and my own FOC motor controller. Motor rewound and running; controller v2 in design.",
     story: [
-      P("A Furuta pendulum balances a free-swinging arm upright by spinning the base it hangs from. It's a classic unstable plant, so I'm designing it model-first in Simscape and tuning from there. The motor is a rewound drone motor, using Ben Katz's pendulum motor rewind as my reference, and the controller is my own board."),
+      P("A Furuta pendulum balances a free-swinging arm upright by spinning the base it hangs from. It's a classic unstable plant, so I'm designing it model-first in Simscape and tuning from there. The design is heavily inspired by Ben Katz's pendulum: the motor is a rewound drone motor, following his motor rewind, and the controller is my own board."),
       I("assets/img/pend-ctrl-render.jpg", "Controller v1, rendered in KiCad."),
 
       H("Rewinding the motor"),
@@ -551,6 +551,41 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: "spotify-controller",
+    title: "Steering Wheel Spotify Controller",
+    org: "Personal project",
+    date: "Nov 2026 – ongoing",
+    status: "In progress",
+    tags: ["Electronics", "Embedded & Software", "Integration"],
+    cover: "assets/img/spotify-controller.svg",
+    summary:
+      "A one-tap 15-second rewind or skip for Spotify from the steering wheel: a standalone LTE device with capacitive-touch pads in its enclosure that calls Spotify's API directly. Board fabbed, parts on the way.",
+    links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }],
+    story: [
+      P("I practice singing in the car, and I wanted to rewind or skip 15 seconds in Spotify with one tap, without digging through CarPlay menus or waiting on Siri. It sounds like a button. It turned out to drag in TLS, cellular RF, capacitive sensing and automotive power."),
+
+      H("Why it's harder than it sounds"),
+      P("A Spotify seek is an HTTPS call with OAuth token management, so it needs a real TLS stack and enough RAM. That ruled out an ATtiny and pushed me to an ESP32-S3."),
+      P("I didn't want to tap the car's phone connection or its Wi-Fi either, so the device has its own cellular link: a SIM7080G LTE-M/NB-IoT modem on a one-time flat-rate IoT SIM. The rule was zero subscription, not even $0.50 a month. Estimated latency is about 0.4–0.8 s per press, as long as I keep the TLS connection open and turn off the modem's power saving."),
+
+      H("Build log"),
+      P("Nov 5–6: my first plan tapped the 2019 Tucson's steering-wheel button resistor ladder, through a high-impedance divider with a 10 nF cap and a BAT54S clamp. The problem: a passive tap means the head unit still reacts to every press."),
+      P("Nov 10: I dropped physical buttons for capacitive touch built into the enclosure. Raised bosses on the 3D-printed case act as the pads, with copper foil inside, solid infill under each pad and 2–3 mm of plastic as the dielectric. That killed the ladder tap and the long, noisy pad wires in one go. The same day I settled the rest:"),
+      L([
+        "ESP32-S3, using its native touch channels.",
+        "Power from the car's USB port (5 V / 2.1 A), with a separate USB-C port for programming.",
+        "An external FPC LTE antenna on U.FL. An on-board antenna would need an 80–100 mm ground plane at 700–850 MHz, which won't fit on a board of about 35 × 25 mm.",
+        "A PLA enclosure to start, moving to something like ASA if cabin heat gets to it.",
+      ]),
+      P("Nov 10–11: I tried doing the layout and routing with AI, with Claude Code driving KiCad. It was a disaster, so I did it myself, including hand-routing the 50 Ω RF trace and teaching myself RF matching along the way (pi-network footprints, and why external antennas rarely need tuning)."),
+      P("The priority was low profile, so everything had to be tight to keep the board as small as possible. In the end the size is set by how many blocks fit: the modules, chips and regulators. The passives can usually fill the spaces in between."),
+      P("Rev A has four touch channels in hardware (two used in firmware for now), an LED per channel plus status LEDs, and 0603 as the smallest passive, so I can assemble it by hand, with hot air for the modem. Layout passed review on Nov 27, and on Nov 30 the BOM was done and the board went to fab."),
+
+      H("Where it stands"),
+      P("The board is fabbed and the parts are on the way. Assembly, firmware, the enclosure and SIM activation are still to do, and nothing is working on hardware yet."),
+    ],
+  },
+  {
     slug: "wind-turbine-mppt",
     draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Wind Turbine with MPPT Control",
@@ -641,6 +676,5 @@ window.PROJECTS = [
 // In-progress work, shown under the project catalog. Add a `text` when there's something to say.
 window.IN_PROGRESS = [
   { title: "Big Dynamometer", org: "Personal project", date: "2026", tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"], text: "Details coming soon." },
-  { title: "Spotify Controller", org: "Personal project", date: "2026", tags: ["Electronics", "Embedded & Software"], links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }], text: "Details coming soon." },
   { title: "Dual-Sided Incremental Forming Gantry", org: "Research · Advanced Manufacturing Pilot Facility", date: "2025", tags: ["Mechanical", "Manufacturing"], text: "Details coming soon." },
 ];
