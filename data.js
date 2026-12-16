@@ -286,7 +286,7 @@ window.PROJECTS = [
 
       H("A foot that can feel"),
       P("The centerpiece was a soft tactile sensor. I designed a four-layer board (SIG/PWR/GND/SIG) with MEMS barometric pressure sensors embedded in it, each with its own decoupling capacitor and bus pull-ups. Every sensor had the same hardware address, so each one goes through an I2C multiplexer before joining the main bus. I leaned on research papers about similar sensors for the design."),
-      I(42, "The tactile sensor board layout."),
+      I2([42, "The tactile sensor board layout."], ["assets/img/cassie-tactile-3d.jpg", "The tactile sensor board in KiCad 3D."]),
       I("assets/img/cassie-i2c-mux.jpg", "The I2C multiplexer that gives each same-address sensor its own channel."),
       P("When the boards came back, a few M.S. students and I assembled them with solder paste, stencils and a reflow oven. Then we cast silicone over them in molds, so the pressure sensors read contact through a soft skin."),
       I(44, "The finished tactile sensors placed in the foot."),
@@ -322,7 +322,7 @@ window.PROJECTS = [
         "Measuring position: tapping the servo's internal potentiometer, DC motors with quadrature encoders, or potentiometers in the tarsal hinge.",
         "Choosing a motor: settle the linkage design, decide the maximum tarsal force, work back through the linkage to the torque the motor needs, then find a motor whose torque-speed curve delivers it fast enough.",
       ]),
-      I("assets/img/cassie-tarsal-ctrl.jpg", "A tarsal motor controller board I laid out: an ATtiny84 with an encoder port, a motor driver header and a connection to the Pi."),
+      I2(["assets/img/cassie-tarsal-ctrl.jpg", "A tarsal motor controller board I laid out: an ATtiny84 with an encoder port, a motor driver header and a connection to the Pi."], ["assets/img/cassie-tarsal-3d.jpg", "The same board in KiCad 3D."]),
       V("assets/tarsal-mosfet-test.mov", IMG(48), "Testing whether varying the PWM signal on a P-channel MOSFET's gate can predictably limit servo current, and with it the stall torque. The idea came from my GoBabyGo motor experiments."),
       P("We landed on a servo with integrated torque control for low-level torque control, with Hall-effect current feedback. It was the part of the project where I learned and contributed the most."),
     ],
@@ -472,6 +472,7 @@ window.PROJECTS = [
       I(21, "The drive controller schematic."),
       P("I spent about a month designing and redesigning the four-layer board (SIG/GND/GND/SIG), based on research."),
       I2([20, "The drive controller board layout."], ["assets/img/gbg-drive-pcb-fab.jpg", "The fabricated drive controller board."]),
+      I("assets/img/gbg-drive-3d.jpg", "The drive controller board in KiCad 3D."),
 
       H("A remote for the parents"),
       P("The parents needed a way to stop the car from a distance, so I built a radio remote. Both boards use an RFM69HCW radio to talk to each other."),
