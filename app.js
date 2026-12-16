@@ -17,12 +17,18 @@
   const STATUSES = ["Completed", "In progress", "Discontinued"];
   const statusOf = (p) => p.status || "In progress";
   const badge = (p) => `<span class="status s-${statusOf(p).toLowerCase().replace(/ /g, "-")}">${esc(statusOf(p))}</span>`;
-  // Dates like "9/2023 – 12/2024", "2024" or "Spring 2025" as a month count (0 if undated).
+  // Dates like "9/2023 – 12/2024", "2024", "Spring 2025", "Oct 2026 – ongoing" or "Spring – Dec 2026"
+  // as a month count (0 if undated). "ongoing"/"present" counts as now; a part with no year borrows the other part's.
+  const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const SEASONS = { winter: 1, spring: 4, summer: 7, fall: 10 };
   const when = (s = "", last) => {
     const parts = s.split(/[–-]/).map((x) => x.trim()).filter(Boolean);
     const d = (last ? parts[parts.length - 1] : parts[0]) || "";
-    const season = { winter: 1, spring: 4, summer: 7, fall: 10 }[(d.match(/winter|spring|summer|fall/i) || [""])[0].toLowerCase()];
-    if (season) return +(d.match(/\d{4}/) || [0])[0] * 12 + season;
+    if (/ongoing|present|now/i.test(d)) { const t = new Date(); return t.getFullYear() * 12 + t.getMonth() + 1; }
+    const year = +((d.match(/\d{4}/) || s.match(/\d{4}/g)?.slice(last ? -1 : 0) || [0])[0]);
+    const word = (d.match(/[a-z]+/i) || [""])[0].toLowerCase();
+    const named = SEASONS[word] || MONTHS[word.slice(0, 3)];
+    if (named && year) return year * 12 + named;
     const m = d.match(/(?:(\d{1,2})\/)?(\d{4})/);
     return m ? +m[2] * 12 + (m[1] ? +m[1] : last ? 12 : 1) : 0;
   };
