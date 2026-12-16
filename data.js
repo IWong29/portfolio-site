@@ -346,8 +346,6 @@ window.PROJECTS = [
     story: [
       P("Georgia Tech's Advanced Manufacturing Pilot Facility is developing a magnetic computed tomography (MCT) device for validating parts at nanometer scale. I helped with two things: tooling to build it, and automation to keep it tuned."),
 
-      I("assets/img/mct-setup-cad.jpg", "The device's mechanical setup in SolidWorks: the magnet tower and stage on an optical table."),
-
       H("Jigs and tooling"),
       P("Part of the device is made from plastic tubing that has to be faced on a lathe, and thin tubing doesn't stay round when you clamp it. I designed an adjustable, lockable jig that holds the tube's circular profile while it's cut."),
       I2([51, "The jig modeled in SolidWorks."], ["assets/img/mct-jig-cad.jpg", "The jig assembly, rendered on white."]),
@@ -366,7 +364,6 @@ window.PROJECTS = [
   },
   {
     slug: "dsif-gantry",
-    draft: true, // in progress: hidden from the public Beta Portfolio until it's ready
     title: "Dual-Sided Incremental Forming Gantry",
     org: "Research · Advanced Manufacturing Pilot Facility",
     date: "2025",
@@ -377,12 +374,12 @@ window.PROJECTS = [
       "Sizing and concept design for a gantry that holds one forming tool against a KUKA arm for dual-sided incremental sheet forming: a delta and a Cartesian option, compared on forming loads, actuators and cost.",
     story: [
       P("Incremental sheet forming shapes sheet metal with a small rounded tool that moves over it in passes, so complex parts can be made without custom dies. In dual-sided incremental forming (DSIF), two opposing tools pinch the sheet, which forms better and avoids springback and plate bending, but parts still take several tries of parameter tuning to come out accurate. The lab's goal is a first-pass accurate part through closed-loop, online correction of the process."),
-      P("My piece was the hardware: a gantry carrying one toolhead, working against an opposing toolhead on the lab's 6-DoF KUKA arm, with room for the sensors (forces, full-field strain and temperature) and computing that online correction needs."),
+      P("My piece was the mechanical design and CAD: a gantry carrying one toolhead, working against an opposing toolhead on the lab's 6-DoF KUKA arm, with room for the sensors (forces, full-field strain and temperature) and computing that online correction needs."),
       I("assets/img/dsif-approach.jpg", "The plan: FEA of the forming process sets the loads, the loads size the actuators and structure, and the finished gantry carries the sensing and computing for closed-loop correction."),
 
       H("Starting from the loads"),
-      P("There's little experimental forming-force data in the literature, so the requirements came from FEA of a complete forming process. Those forces set the stepper motors, screw actuators and structure. I looked at how existing machines do it (Figur's G15, Machina Labs' dual robot arms, and Northwestern's parallel-robot cell) and wrote a calculator that converts motor torque into screw thrust for sizing."),
-      I("assets/img/dsif-fea-forces.jpg", "Tool reaction forces from the team's Abaqus simulations of single-point forming a cone, a dome and a pyramid. The light traces are raw solver output and the bold lines are smoothed. The vertical force dominates, and the spikes run well past the average."),
+      P("There's little experimental forming-force data in the literature, so the loads came from the team's FEA of complete forming runs on three test shapes. The averaged forces are modest: about 7–8 kN straight down on the tool, with in-plane forces swinging a few kN either way as the tool circles the part. The peaks are what matter, though. The vertical force spikes past 30 kN on the cone and dome and reaches 60 kN on the pyramid, and in-plane spikes reach roughly 20–45 kN. That's where my 5 kN / 5 kN / −50 kN design load comes from, and those forces sized the stepper motors, screw actuators and structure. I looked at how existing machines do it (Figur's G15, Machina Labs' dual robot arms, and Northwestern's parallel-robot cell) and wrote a calculator that converts motor torque into screw thrust for sizing."),
+      I("assets/img/dsif-fea-forces.jpg", "Tool reaction forces from the team's Abaqus simulations of forming a cone, a dome and a pyramid, which I used to set the design loads. Light traces: raw solver output. Bold lines: smoothed."),
 
       H("Option 1: a delta gantry"),
       P("Like a delta 3D printer: the forming forces split across three vertical actuators, so it's horizontally compact and might be cheaper. I mapped actuator utilization across a 1 ft workspace in MATLAB. With 0.6 m arms and a 5 kN, 5 kN, −50 kN load, utilization peaked around 50%, and that's too close given the manufacturer's recommended 3× safety factor, even before counting the arms' own weight. The roller screws it needs run about $2,600 each for 91 kN, roughly 3× the cost of the Cartesian Z axis, and the spherical bearings would take a lot of stress."),
@@ -390,7 +387,7 @@ window.PROJECTS = [
 
       H("Option 2: a Cartesian gantry"),
       P("The forming forces split between X, Y and Z, and the stress path runs all the way to ground through braked casters. X and Y each use two steppers (24 N·m total) on two ball screws (20.9 kN thrust), so the screws are the bottleneck, which is fine with torque limiting in software. Z uses a high-torque geared stepper (56.5 N·m) on a roller screw rated for 91.6 kN. All of those numbers are before the 2–3× safety factor the manufacturers recommend."),
-      I2(["assets/img/dsif-gantry-cad.jpg", "Early CAD of the Cartesian gantry."], ["assets/img/dsif-z-frame.jpg", "A mockup of the Z-axis frame."]),
+      I2(["assets/img/dsif-gantry-cad.jpg", "My CAD of the Cartesian gantry: X and Y ball screws driven by NEMA 34 steppers under the work bed, with the Z frame poking through the top."], ["assets/img/dsif-z-frame.jpg", "The Z-axis frame mockup that carries the toolhead."]),
 
       H("Where it stands"),
       P("I presented both options at a design review with a tentative EBOM for each, and wrote the gantry up as a research proposal. The final design and structural validation are still to do."),
