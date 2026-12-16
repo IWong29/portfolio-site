@@ -542,7 +542,7 @@ window.PROJECTS = [
   {
     slug: "cat-feeder-power-board",
     title: "Smart Cat Feeder Power Board",
-    org: "Personal project · mentoring a friend",
+    org: "Personal project",
     date: "2025",
     status: "Completed",
     tags: ["Electronics", "Integration", "Testing & Validation"],
