@@ -83,7 +83,7 @@ window.PROJECTS = [
     slug: "ai-tools",
     draft: true, // hidden from the public Beta Portfolio until it's ready
     title: "AI Tools & Workflows",
-    org: "Personal project · built with Claude",
+    org: "Personal project",
     date: "2026",
     status: "In progress",
     tags: ["Embedded & Software"],
@@ -237,7 +237,7 @@ window.PROJECTS = [
   {
     slug: "battery-testbench-v1",
     title: "Battery Characterization Testbench V1",
-    org: "Personal project · reviving SLA batteries",
+    org: "Personal project",
     date: "2025",
     status: "Completed",
     tags: ["Electronics", "Testing & Validation"],
