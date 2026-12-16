@@ -176,11 +176,17 @@ window.PROJECTS = [
       P("Oct 29: found a bug in the URDF/Simscape model: two joints were both named \"top\". Small thing, but it would have quietly broken the model."),
       P("The rewind didn't go smoothly. The enamel wouldn't solder, it just charred black, so I had to strip it mechanically. Then my multimeter died mid-build, so I checked the winding by how it felt spinning by hand. By the end of November the stator was rewound, tested and running."),
 
+      H("Simulating it first"),
+      P("The Simscape Multibody model is built straight from the CAD, exported through URDF, so the links carry the real geometry and mass properties, with a motor model driving the arm. Still in progress: an energy-based swing-up term, and cascaded PID loops for the arm's velocity and position and the motor's torque."),
+      I("assets/img/pend-simscape.jpg", "The in-progress Simscape model: the multibody pendulum (top), the motor model, the swing-up energy term (left) and the cascaded PID loops (bottom)."),
+
       H("Getting parts made"),
       P("The assembly is fully machined, with proper bearing fits and pins, and the CAD is at V5. I drew minimal GD&T drawings for a JLCCNC quote, it came back at about $250, and I decided to machine the parts myself."),
+      I("assets/img/pend-cad.jpg", "The V5 assembly in SolidWorks."),
 
       H("The controller"),
       P("Controller v1 is a six-layer board around an STM32G473, with a DRV8305 gate driver running CSD18532Q5B FETs on a 12–24 V bus, a 5 mΩ shunt on each phase, an INA238 on the bus, a quadrature encoder input, and USB-C through an FT231X for programming and logging."),
+      I("assets/img/pend-schematic.jpg", "Controller v1 schematic architecture: gate driver and control, MCU, three half-bridges, two INA238 power monitors, power rails, connectors and USB-UART."),
       I2(["assets/img/pend-ctrl-top.jpg", "Top view: the three phase outputs (A, B, C) across the top."], ["assets/img/pend-ctrl-layers.jpg", "All copper layers of the v1 layout."]),
       P("Dec 15: I posted v1 to r/PrintedCircuitBoard for review. v2 moves to an STM32G431, keeps the DRV8305, drops CAN, goes four-layer with all parts on top, and adds thermal vias and heatsink holes under the FETs, with parts picked around LCSC stock. Until it's built, the motor can run on a Flipsky or ODrive."),
       P("Where it stands: motor rewound and running, controller v2 in design, machining still to do, no balance yet."),
