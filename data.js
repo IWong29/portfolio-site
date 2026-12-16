@@ -293,7 +293,7 @@ window.PROJECTS = [
       I2([42, "The tactile sensor board layout."], ["assets/img/cassie-tactile-3d.jpg", "The tactile sensor board in KiCad 3D."]),
       I("assets/img/cassie-i2c-mux.jpg", "The I2C multiplexer that gives each same-address sensor its own channel."),
       P("When the boards came back, a few M.S. students and I assembled them with solder paste, stencils and a reflow oven. Then we cast silicone over them in molds, so the pressure sensors read contact through a soft skin."),
-      I(44, "The finished tactile sensors placed in the foot."),
+      I2(["assets/img/cassie-tactile-cast.jpg", "A sensor strip pulled out of its silicone casting."], [44, "The finished tactile sensors placed in the foot."]),
 
       H("Cleaning up the electronics"),
       P("The prototype wiring needed to become something we could actually test with, so I consolidated the Teensy electronics onto a simple two-layer breakout board. The Teensy is in the system because the Raspberry Pi has no ADCs or hardware capacitive sensing. It reads acoustic and capacitive data from the foot, runs an FFT to pull out features, and passes them over I2C to the Pi's live terrain classification model."),
@@ -305,6 +305,7 @@ window.PROJECTS = [
       I(41, "Exploded view in Onshape. Orange: gaskets. Grey: Pi enclosure. Blue: Teensy enclosure."),
       P("The Pi side didn't need to seal against the leg, so a thin foam from the makerspace worked better there, and it doubled as vibration damping while Cassie walked. Thermal inserts on the Pi side give the Teensy side something to screw into, which makes the clamp."),
       I2([39, "The two halves with gaskets and foam."], [40, "Enclosures with the Pi and the new Teensy breakout, mid wiring integration."]),
+      I("assets/img/cassie-teensy-sealed.jpg", "The Teensy enclosure closed up, with the wires leaving through the glands."),
       P("Then the plan changed. The team decided to mount the electronics on top of Cassie instead, which made the shin enclosures obsolete before I could finish testing them. I had planned to:"),
       L([
         "Submerge them to test sealing, moving from Formlabs Flexible gaskets to Elastic, then silicone-cast gaskets, or TPU printed straight onto the enclosure.",
@@ -315,10 +316,11 @@ window.PROJECTS = [
       P("For the new location I designed stacked mounts in SolidWorks, one platform per component on standoffs. Cutouts hold the glands from the old design, so the multicore cables running up from the foot are anchored and the connections on the Teensy and Pi don't take the strain while Cassie walks."),
       I2([46, "The new top-mounted stack in SolidWorks."], [47, "Mounted on Cassie, wired to a sensorized foot."]),
       I("assets/img/cassie-leg-wiring.jpg", "Wiring the foot's sensor cables up Cassie's leg."),
+      I2(["assets/img/cassie-hanging.jpg", "Cassie on the gantry with the sensorized foot."], ["assets/img/cassie-foot-closeup.jpg", "The foot and its stacked electronics up close."]),
 
       H("Controlling the toes"),
       P("In Fall 2023 I also took on hardware for the foot's control system. The foot has linkages to 'tarsal segments' that can clamp down on the ground when needed, and the question was which control approach the hardware could support: impedance or admittance control for a compliant foot, low-level torque control, or force control. After my balance beam project, it was a chance to go much deeper into controls."),
-      I(49, "The servo winds up UHMWPE string to pull the linkages down, which rotates the tarsals toward the ground."),
+      I2([49, "The servo winds up UHMWPE string to pull the linkages down, which rotates the tarsals toward the ground."], ["assets/img/cassie-tarsal-linkage.jpg", "The prototype linkage and servo on the real foot."]),
       P("I studied control methods from papers and textbooks, reported hardware options at the lab's post-doc and graduate meetings, and ran tests and calculations on ideas like these:"),
       L([
         "Measuring torque: Hall-effect current sensing, or a low-side shunt with a custom op-amp amplifier. Or, more indirectly, compression load cells between the linkages and the tarsals to measure the force on the ground.",
@@ -343,6 +345,8 @@ window.PROJECTS = [
       "Jigs, tooling, and a rotating part stage for a magnetic computed tomography (MCT) device, plus early work on automatically calibrating its resonance with a PID loop.",
     story: [
       P("Georgia Tech's Advanced Manufacturing Pilot Facility is developing a magnetic computed tomography (MCT) device for validating parts at nanometer scale. I helped with two things: tooling to build it, and automation to keep it tuned."),
+
+      I("assets/img/mct-setup-cad.jpg", "The device's mechanical setup in SolidWorks: the magnet tower and stage on an optical table."),
 
       H("Jigs and tooling"),
       P("Part of the device is made from plastic tubing that has to be faced on a lathe, and thin tubing doesn't stay round when you clamp it. I designed an adjustable, lockable jig that holds the tube's circular profile while it's cut."),
@@ -378,6 +382,7 @@ window.PROJECTS = [
 
       H("Starting from the loads"),
       P("There's little experimental forming-force data in the literature, so the requirements came from FEA of a complete forming process. Those forces set the stepper motors, screw actuators and structure. I looked at how existing machines do it (Figur's G15, Machina Labs' dual robot arms, and Northwestern's parallel-robot cell) and wrote a calculator that converts motor torque into screw thrust for sizing."),
+      I("assets/img/dsif-fea-forces.jpg", "Tool reaction forces from the team's Abaqus simulations of single-point forming a cone, a dome and a pyramid. The light traces are raw solver output and the bold lines are smoothed. The vertical force dominates, and the spikes run well past the average."),
 
       H("Option 1: a delta gantry"),
       P("Like a delta 3D printer: the forming forces split across three vertical actuators, so it's horizontally compact and might be cheaper. I mapped actuator utilization across a 1 ft workspace in MATLAB. With 0.6 m arms and a 5 kN, 5 kN, −50 kN load, utilization peaked around 50%, and that's too close given the manufacturer's recommended 3× safety factor, even before counting the arms' own weight. The roller screws it needs run about $2,600 each for 91 kN, roughly 3× the cost of the Cartesian Z axis, and the spherical bearings would take a lot of stress."),
