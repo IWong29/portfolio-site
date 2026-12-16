@@ -227,8 +227,8 @@ window.PROJECTS = [
       I("assets/img/dyno-bringup.jpg", "Bring-up: the motor under test, inline torque sensor and absorber, wired up on a breadboard."),
 
       H("What's not working yet"),
-      P("Two honest problems. The BEI absorber is badly mismatched to the FlyCat 5010 across its full range. And breadboard wiring is just unreliable."),
-      P("That second one is why, on Dec 10, I set the architecture for a v2 board: an STM32G4 comms and power master with USB-C, 24 V / 40 A distribution with voltage and current measured on each controller branch, two each of CAN, UART, I2C, SPI, PWM, PPM, DShot, hall and ABZ, 12 thermistor channels plus one on each shunt, and a port for the ADS1220 and Kyowa. The motor controllers stay off the board."),
+      P("The big one: breadboard wiring is just unreliable."),
+      P("That's why, on Dec 10, I set the architecture for a v2 board: an STM32G4 comms and power master with USB-C, 24 V / 40 A distribution with voltage and current measured on each controller branch, two each of CAN, UART, I2C, SPI, PWM, PPM, DShot, hall and ABZ, 12 thermistor channels plus one on each shunt, and a port for the ADS1220 and Kyowa. The motor controllers stay off the board."),
       P("For now, the motor under test is the Flycat 5010 I rewound for my rotary inverted pendulum. Characterizing it here after the rewind tells me what I'm actually working with when I tune the pendulum controller."),
       LK("Rotary Inverted Pendulum", "#/project/rotary-inverted-pendulum"),
       P("Next: turning ADS1220 readings into torque, the firmware architecture, and the first motor tests. No characterization data yet."),
