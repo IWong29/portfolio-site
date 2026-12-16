@@ -199,7 +199,7 @@ window.PROJECTS = [
     date: "2026 – ongoing",
     status: "In progress",
     tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration", "Testing & Validation"],
-    cover: "assets/img/dyno-cad.jpg",
+    cover: "assets/img/dyno-bringup.jpg",
     summary:
       "A bench dyno for small BLDC motors built around a 1 N·m Kyowa torque sensor, with a hand-wound surplus absorber under FOC on an ESP32 and my own torque readout front end.",
     story: [
