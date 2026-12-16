@@ -211,7 +211,7 @@ window.PROJECTS = [
 
       H("The absorber"),
       P("The absorber is a surplus BEI Kimco frameless BLDC with no datasheet. I hand-wound it 12N14P, dLRK, series, star terminated. The 5 mm-bore bearings turned out to be a hand-push transition fit, so no heating needed."),
-      P("To fix it up and package it, I prototyped a printed bearing puller to get the motor apart without damaging it."),
+      P("To fix it up and package it, I prototyped a printed bearing puller for pressing the bearing on and off the shaft."),
       I2(["assets/img/dyno-bei-motor.jpg", "The surplus BEI Kimco frameless rotor/stator set (0413-002Z / 0313-003) from eBay."], ["assets/img/dyno-bearing-puller.jpg", "The 3D-printed bearing puller I prototyped for it."]),
       I2(["assets/img/dyno-absorber.jpg", "The absorber actuator, which loads the motor under test."], ["assets/img/dyno-bench.jpg", "The bench setup at home."]),
       P("Nov 7–17 was wiring: a signal-integrity plan, the bearing fit and the stator winding. Loose Dupont pins kept causing trouble, so I bought proper connectors, a Tajimi 7-pin for the Kyowa and JST-SH for the encoder."),
