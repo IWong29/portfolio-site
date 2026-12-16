@@ -104,7 +104,7 @@ window.PROJECTS = [
         date: "2026",
         status: "In progress",
         image: null,
-        text: "A one-tap Spotify rewind/skip for the car. I tried having Claude drive KiCad for the layout and routing; it was a disaster, so I did the board myself. A useful lesson in where AI helps and where it doesn't.",
+        text: "A one-tap Spotify rewind/skip for the car. Having Claude drive KiCad for layout and routing was a disaster, so I did the board myself. But Claude generated the touch enclosure CAD with some prompting and revision, and can slice and send it straight to the printer. A useful lesson in where AI helps and where it doesn't.",
         tags: ["Electronics", "Embedded"],
         links: [{ label: "GitHub", url: "https://github.com/IWong29/spotify-controller" }],
       },
@@ -565,7 +565,7 @@ window.PROJECTS = [
     date: "Nov 2026 – ongoing",
     status: "In progress",
     tags: ["Electronics", "Embedded & Software", "Integration"],
-    cover: "assets/img/spotify-controller.svg",
+    cover: "assets/img/spotify-cad-assembled.jpg",
     summary:
       "A one-tap 15-second rewind or skip for Spotify in the car: a standalone LTE device with capacitive-touch pads in its enclosure that calls Spotify's API directly. Board fabbed, parts on the way.",
     links: [{ label: "Code on GitHub", url: "https://github.com/IWong29/spotify-controller" }],
@@ -592,6 +592,10 @@ window.PROJECTS = [
       I2(["assets/img/spotify-pcb-top.jpg", "Top side."], ["assets/img/spotify-pcb-bottom.jpg", "Bottom side: the buck, level shifters, ESD and BOOT/RESET buttons, with the modem's GND solder holes in the middle."]),
       P("Rev A has four touch channels in hardware (two used in firmware for now), an LED per channel plus status LEDs, and 0603 as the smallest passive, so I can assemble it by hand, with hot air for the modem. Layout passed review on Nov 27, and on Nov 30 the BOM was done and the board went to fab."),
       I("assets/img/spotify-enclosure.jpg", "Enclosure CAD: a two-part printed case with the four touch pads on the lid and a window for the status LED."),
+
+      H("The enclosure"),
+      P("The enclosure CAD, on the other hand, is where AI earned its keep. Claude generated it, and with some prompting and a few rounds of revision it was done. The four raised bosses on top are the touch pads. It saved me time and real engineering hours on the touch enclosure. Claude Code can also slice the model and send it straight to the printer, which makes rapid prototyping a lot faster."),
+      I2(["assets/img/spotify-cad-exploded.jpg", "Exploded view: lid with the four touch pads, the Rev A board, and the base."], ["assets/img/spotify-cad-assembled.jpg", "The assembled enclosure, with the USB-C port on the side."]),
 
       H("Where it stands"),
       P("The board is fabbed and the parts are on the way. Assembly, firmware, the enclosure and SIM activation are still to do, and nothing is working on hardware yet."),
