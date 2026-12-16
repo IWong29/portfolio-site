@@ -152,7 +152,7 @@ window.PROJECTS = [
       P("Around June the thermal stack was settled and the CubeMX pin map was done: QSPI flash, dual ADCs sampling voltage and current simultaneously with DMA ping-pong buffers, the DAC setpoint, timers and the OCP comparators. The STM32G474 also talks to a W5500 for Ethernet, and a Raspberry Pi host logs at 10 Hz with 1 kHz bursts to flash."),
       P("In October a review of my controls writeup caught a real bug: the DAC fed the op-amps with no attenuation, so any offset would have saturated all four sinks. A divider fixed it. The same review found an op-amp grounding mistake in the current sink. Grounding overall is a star ground, with power ground tied to the ground plane through a single 0 Ω link at the shunt."),
       P("On Oct 13 I added a 470 µF electrolytic at the input. When hard OCP trips, the inductance of the battery leads kicks back, and simulation showed 85–109 V without it versus about 3 V with it (V = I√(L/C)). Its ESR also damps the ring when a pack gets plugged in. There's no single input capacitance that suits every pack and lead length, so that gets chosen per test setup."),
-      P("Oct 15–17: adopted the LM74502, rebuilt the BOM around LCSC stock, posted the board to Reddit for review, relaid it out and ran KiPIDA. By Oct 30 layout was done, a friend reviewed it, and I redid the loop shaping."),
+      P("Oct 15–17: adopted the LM74502, rebuilt the BOM around LCSC stock, relaid it out and ran KiPIDA. By Oct 30 layout was done, a friend reviewed it, and I redid the loop shaping."),
       P("In November I wrote the OCP state machine on a Nucleo, my first STM32 firmware: idle, test, latched fault. In external-load mode a soft trip auto-retries after 5 s, but a second trip within 5 minutes latches. Honestly, the hard part was the state machine logic, not the compensator math."),
       P("It's ready to order now. Fab and bring-up are next."),
     ],
@@ -182,13 +182,13 @@ window.PROJECTS = [
 
       H("Getting parts made"),
       P("The assembly is fully machined, with proper bearing fits and pins, and the CAD is at V5. I drew minimal GD&T drawings for a JLCCNC quote, it came back at about $250, and I decided to machine the parts myself."),
-      I("assets/img/pend-cad.jpg", "The V5 assembly in SolidWorks."),
+      I2(["assets/img/pend-cad-iso.jpg", "The V5 assembly in SolidWorks."], ["assets/img/pend-cad-exploded.jpg", "Exploded along the axis: base, housing with the slip ring inside, encoder and shaft, then the motor and the arm assembly."]),
 
       H("The controller"),
       P("Controller v1 is a six-layer board around an STM32G473, with a DRV8305 gate driver running CSD18532Q5B FETs on a 12–24 V bus, a 5 mΩ shunt on each phase, an INA238 on the bus, a quadrature encoder input, and USB-C through an FT231X for programming and logging."),
       I("assets/img/pend-schematic.jpg", "Controller v1 schematic architecture: gate driver and control, MCU, three half-bridges, two INA238 power monitors, power rails, connectors and USB-UART."),
       I2(["assets/img/pend-ctrl-top.jpg", "Top view: the three phase outputs (A, B, C) across the top."], ["assets/img/pend-ctrl-layers.jpg", "All copper layers of the v1 layout."]),
-      P("Dec 15: I posted v1 to r/PrintedCircuitBoard for review. v2 moves to an STM32G431, keeps the DRV8305, drops CAN, goes four-layer with all parts on top, and adds thermal vias and heatsink holes under the FETs, with parts picked around LCSC stock. Until it's built, the motor can run on a Flipsky or ODrive."),
+      P("v2 moves to an STM32G431, keeps the DRV8305, drops CAN, goes four-layer with all parts on top, and adds thermal vias and heatsink holes under the FETs, with parts picked around LCSC stock. Until it's built, the motor can run on a Flipsky or ODrive."),
       P("Where it stands: motor rewound and running, controller v2 in design, machining still to do, no balance yet."),
     ],
   },
@@ -465,7 +465,7 @@ window.PROJECTS = [
       I2([18, "Verifying circuits on the breadboard."], [17, "The improvised DC power supply."]),
       P("The drive controller runs on an ATmega328P, with a buck converter stepping the 12V battery down to 3.3V. It reads the drive button, stop button, emergency-stop radio and ultrasonic sensor and decides whether the car should move. The pedal switch circuit is rerouted to a relay on my board. To keep the firmware simple, the buttons and radio use pin-change interrupts, so only the ultrasonic sensor has to be polled."),
       I(21, "The drive controller schematic."),
-      P("I spent about a month designing and redesigning the four-layer board (SIG/GND/GND/SIG), based on research and feedback from Reddit."),
+      P("I spent about a month designing and redesigning the four-layer board (SIG/GND/GND/SIG), based on research."),
       I2([20, "The drive controller board layout."], ["assets/img/gbg-drive-pcb-fab.jpg", "The fabricated drive controller board."]),
 
       H("A remote for the parents"),
