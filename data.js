@@ -390,7 +390,7 @@ window.PROJECTS = [
 
       H("Option 2: a Cartesian gantry"),
       P("The forming forces split between X, Y and Z, and the stress path runs all the way to ground through braked casters. X and Y each use two steppers (24 N·m total) on two ball screws (20.9 kN thrust). Running those through my calculator showed the screws are the bottleneck, which is fine with torque limiting in software. Z uses a high-torque geared stepper (56.5 N·m) on a roller screw rated for 91.6 kN. All of those numbers are before the 2–3× safety factor the manufacturers recommend."),
-      I2(["assets/img/dsif-gantry-cad.jpg", "My CAD of the Cartesian gantry: X and Y ball screws driven by NEMA 34 steppers under the work bed, with the Z frame poking through the top."], ["assets/img/dsif-z-frame.jpg", "The Z-axis frame mockup that carries the toolhead."]),
+      I("assets/img/dsif-gantry-cad.jpg", "My CAD of the Cartesian gantry: X and Y ball screws driven by NEMA 34 steppers under the work bed."),
 
       H("Where it stands"),
       P("I presented both options at a design review with a tentative EBOM for each, and wrote the gantry up as a research proposal. The final design and structural validation are still to do."),
