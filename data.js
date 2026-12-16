@@ -367,33 +367,33 @@ window.PROJECTS = [
     title: "Dual-Sided Incremental Forming Gantry",
     org: "Research · Advanced Manufacturing Pilot Facility",
     date: "2025",
-    status: "In progress",
-    tags: ["Mechanical", "Manufacturing"],
+    status: "Discontinued",
+    tags: ["Mechanical", "Manufacturing", "Testing & Validation"],
     cover: "assets/img/dsif-gantry-cad.jpg",
     summary:
-      "Sizing and concept design for a gantry that holds one forming tool against a KUKA arm for dual-sided incremental sheet forming: a delta and a Cartesian option, compared on forming loads, actuators and cost.",
+      "A feasibility and cost study for a gantry that holds one forming tool against a KUKA arm for dual-sided incremental sheet forming: a Cartesian and a delta option, sized against Abaqus forming loads.",
     story: [
       P("Incremental sheet forming shapes sheet metal with a small rounded tool that moves over it in passes, so complex parts can be made without custom dies. In dual-sided incremental forming (DSIF), two opposing tools pinch the sheet, which forms better and avoids springback and plate bending, but parts still take several tries of parameter tuning to come out accurate. The lab's goal is a first-pass accurate part through closed-loop, online correction of the process."),
-      P("My piece was the mechanical design and CAD: a gantry carrying one toolhead, working against an opposing toolhead on the lab's 6-DoF KUKA arm, with room for the sensors (forces, full-field strain and temperature) and computing that online correction needs."),
+      P("The question was whether the gantry was feasible, and what it would cost. My piece was the mechanical design, CAD and actuator sizing: a gantry carrying one toolhead, working against an opposing toolhead on the lab's 6-DoF KUKA arm, with room for the sensors (forces, full-field strain and temperature) and computing that online correction needs."),
       I("assets/img/dsif-approach.jpg", "The plan: FEA of the forming process sets the loads, the loads size the actuators and structure, and the finished gantry carries the sensing and computing for closed-loop correction."),
 
       H("Starting from the loads"),
-      P("There's little experimental forming-force data in the literature, so the loads came from the team's FEA of complete forming runs on three test shapes. The averaged forces are modest: about 7–8 kN straight down on the tool, with in-plane forces swinging a few kN either way as the tool circles the part. The peaks are what matter, though. The vertical force spikes past 30 kN on the cone and dome and reaches 60 kN on the pyramid, and in-plane spikes reach roughly 20–45 kN. That's where my 5 kN / 5 kN / −50 kN design load comes from, and those forces sized the stepper motors, screw actuators and structure. For reference we looked at how other groups do it, like Figur's G15, Machina Labs' dual robot arms and Northwestern's parallel-robot cell."),
+      P("There's little experimental forming-force data in the literature, so the loads came from the team's Abaqus FEA of complete forming runs on three test shapes: a cone, a dome and a pyramid. The averaged forces are modest: about 7–8 kN straight down on the tool, with in-plane forces swinging a few kN either way as the tool circles the part. The peaks are what matter, though. The vertical force spikes past 30 kN on the cone and dome and reaches 60 kN on the pyramid, and in-plane spikes reach roughly 20–45 kN. That's where my 5 kN / 5 kN / −50 kN design load comes from, and those forces sized the stepper motors, screw actuators and structure. For reference we looked at how other groups do it, like Figur's G15, Machina Labs' dual robot arms and Northwestern's parallel-robot cell."),
 
-      H("Delta vs. Cartesian, in MATLAB"),
-      P("The big decision was the architecture, and I wrote the MATLAB analysis behind it. For the delta, I built a force-decomposition model that takes the load at the tool anywhere in the workspace and solves for the force each of the three arms and actuators has to carry. I then swept that model across the whole workspace and different arm lengths to map how hard the actuators work. I also started feeding the FEA toolpaths and forces through the same model. For the Cartesian design, I wrote a motor spec calculator that converts stepper torque into screw thrust, so I could check each axis against the same loads."),
       I("assets/img/dsif-fea-forces.jpg", "Tool reaction forces from the team's Abaqus simulations of forming a cone, a dome and a pyramid, which I used to set the design loads. Light traces: raw solver output. Bold lines: smoothed."),
 
-      H("Option 1: a delta gantry"),
-      P("Like a delta 3D printer: the forming forces split across three vertical actuators, so it's horizontally compact and might be cheaper. My sweep over a 1 ft workspace is what killed it. With 0.6 m arms and a 5 kN, 5 kN, −50 kN load, utilization peaked around 50%, and that's too close given the manufacturer's recommended 3× safety factor, even before counting the arms' own weight. The roller screws it needs run about $2,600 each for 91 kN, roughly 3× the cost of the Cartesian Z axis, and the spherical bearings would take a lot of stress."),
-      I("assets/img/dsif-delta-utilization.jpg", "My MATLAB map of peak actuator utilization over the delta's X-Y workspace."),
-
-      H("Option 2: a Cartesian gantry"),
-      P("The forming forces split between X, Y and Z, and the stress path runs all the way to ground through braked casters. X and Y each use two steppers (24 N·m total) on two ball screws (20.9 kN thrust). Running those through my calculator showed the screws are the bottleneck, which is fine with torque limiting in software. Z uses a high-torque geared stepper (56.5 N·m) on a roller screw rated for 91.6 kN. All of those numbers are before the 2–3× safety factor the manufacturers recommend."),
+      H("Option 1: Cartesian"),
+      P("We started with a Cartesian gantry: the forming forces split between X, Y and Z, and the stress path runs all the way to ground through braked casters. The catch is that every axis has to take serious force. I wrote a motor spec calculator in MATLAB that converts stepper torque into screw thrust, so I could check each axis against the load."),
+      P("X and Y each need two steppers (24 N·m total) on two ball screws (20.9 kN thrust), with the screws as the bottleneck, which is workable with torque limiting in software. Z needs a high-torque geared stepper (56.5 N·m) on a roller screw rated for 91.6 kN. All of that is before the 2–3× safety factor the manufacturers recommend, so the actuator torque and screw forces got really high."),
       I("assets/img/dsif-gantry-cad.jpg", "My CAD of the Cartesian gantry: X and Y ball screws driven by NEMA 34 steppers under the work bed."),
 
-      H("Where it stands"),
-      P("I presented both options at a design review with a tentative EBOM for each, and wrote the gantry up as a research proposal. The final design and structural validation are still to do."),
+      H("Option 2: delta"),
+      P("That pushed us to look at a delta, like a delta 3D printer: the forming load splits across three vertical actuators, so it's horizontally compact and might be cheaper. A teammate wrote the base function for the force in each arm. I extended it to the full three-axis tool load and swept it across the 1 ft workspace, then fed the Abaqus toolpaths and forces through it with a sweep over arm length."),
+      P("It wasn't really better. With 0.6 m arms and the 5 / 5 / −50 kN load, actuator utilization peaked around 50%, too close for the 3× safety factor the roller screw manufacturer recommends, before even counting the arms' own weight. It needs three of the same big roller screws, so its actuators came out only a little cheaper than the Cartesian ones overall, while being much harder to design, parameterize and control, and putting a lot of stress into the spherical bearings."),
+      I("assets/img/dsif-delta-utilization.jpg", "My MATLAB map of peak actuator utilization over the delta's X-Y workspace."),
+
+      H("How it ended"),
+      P("We presented both options at a design review with a tentative EBOM for each, comparing actuator cost, raw and safety-factored load capability, and footprint. The lab decided the cost was too much, so the project was discontinued."),
     ],
   },
   {
