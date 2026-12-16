@@ -129,6 +129,7 @@ window.PROJECTS = [
     story: [
       P("V1 told me what a real battery tester needs, so V2 is me building one properly: an electronic load for packs from 1S to 12S. It runs constant current (which you need for an accurate Peukert exponent), constant power, constant resistance, and an external-load mode, and it reads current in both directions so regen counts too. It's sized for 12S (50.4 V), 25 A and 300 W. It's been over 500 hours of design work so far, and it hasn't been fabricated yet, so everything here is design and review, not measured results."),
       I("assets/img/tb2-render.jpg", "The four-layer board, rendered in KiCad."),
+      I("assets/img/tb2-cad-assembly.jpg", "The full assembly in SolidWorks: the board, the liquid-cooler block over the FET spreader, and the fan-cooled master switch heatsink."),
 
       H("The power stage"),
       P("The load is linear: a MOSFET held in its saturation region acts as a controlled current sink. I picked a planar MOSFET over a modern trench part on purpose. Trench parts are built for fast switching and low on-resistance, with high cell density and high gain, which makes them prone to hot spots and thermal runaway when they sit in linear operation (the Spirito effect). A planar part's lower cell density keeps it more stable there."),
@@ -146,7 +147,10 @@ window.PROJECTS = [
 
       H("Getting the heat out"),
       P("The FETs mount on a custom Al6061 spreader (52.5 × 45 × 6 mm) cooled by a 360 mm AIO liquid cooler, held down with M3 screws and Belleville washers, on M4 standoffs 16 mm off the board. Junction-to-case 0.45, pad 0.4, spreader 0.022 and cooler 0.081 °C/W puts the junctions around 122 °C worst case at 25 A."),
+      I2(["assets/img/tb2-cad-thermal.jpg", "The thermomechanical stack: four TO-247 FETs clamped to the spreader on the cooler block."], ["assets/img/tb2-thermal-network.jpg", "The thermal resistance network I solved for the four FETs."]),
+      I("assets/img/tb2-spreader-fea.jpg", "SolidWorks thermal study of the spreader carrying 300 W, checked with a second mesh-convergence study."),
       P("The master switch needs 3.08 °C/W or better, which a passive heatsink can't do, so it gets a PWM fan blowing through fin channels at about 4.5 m/s. I modeled the whole thing in SolidWorks Flow Simulation."),
+      I("assets/img/tb2-switch-flowsim.jpg", "The first-pass Flow Simulation: the master switch heatsink at 30 W with only natural convection and radiation runs far too hot, which is why it gets a fan."),
 
       H("Build log"),
       P("Around June the thermal stack was settled and the CubeMX pin map was done: QSPI flash, dual ADCs sampling voltage and current simultaneously with DMA ping-pong buffers, the DAC setpoint, timers and the OCP comparators. The STM32G474 also talks to a W5500 for Ethernet, and a Raspberry Pi host logs at 10 Hz with 1 kHz bursts to flash."),
