@@ -187,6 +187,8 @@ window.PROJECTS = [
       H("Getting parts made"),
       P("The assembly is fully machined, with proper bearing fits and pins, and the CAD is at V5. I drew minimal GD&T drawings for a JLCCNC quote, it came back at about $250, and I decided to machine the parts myself."),
       I2(["assets/img/pend-cad-iso.jpg", "The V5 assembly in SolidWorks."], ["assets/img/pend-cad-exploded.jpg", "Exploded along the axis: base, housing with the slip ring inside, encoder and shaft, then the motor and the arm assembly."]),
+      I2(["assets/img/pend-cad-subsections.jpg", "The subsections, exploded."], ["assets/img/pend-cad-top-exploded.jpg", "The top subsection, exploded."]),
+      I2(["assets/img/pend-cad-middle-exploded.jpg", "The middle subsection, exploded."], ["assets/img/pend-cad-section.jpg", "Section view of the full assembly."]),
 
       H("The controller"),
       P("Controller v1 is a six-layer board around an STM32G473, with a DRV8305 gate driver running CSD18532Q5B FETs on a 12–24 V bus, a 5 mΩ shunt on each phase, an INA238 on the bus, a quadrature encoder input, and USB-C through an FT231X for programming and logging."),
