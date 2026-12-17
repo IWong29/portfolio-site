@@ -177,7 +177,7 @@ window.PROJECTS = [
 
       H("Mechanical design"),
       P("The assembly is fully machined, with proper bearing fits and pins. The CAD comes first because everything downstream builds on it: it gets exported as a URDF and imported straight into the simulation."),
-      I2(["assets/img/pend-cad-iso.jpg", "The full assembly in SolidWorks."], ["assets/img/pend-cad-exploded.jpg", "Exploded along the axis: base, housing with the slip ring inside, encoder and shaft, then the motor and the arm assembly."]),
+      I("assets/img/pend-cad-iso.jpg", "The full assembly in SolidWorks."),
       I2(["assets/img/pend-cad-subsections.jpg", "The subsections, exploded."], ["assets/img/pend-cad-top-exploded.jpg", "The top subsection, exploded."]),
       I2(["assets/img/pend-cad-middle-exploded.jpg", "The middle subsection, exploded."], ["assets/img/pend-cad-section.jpg", "Section view of the full assembly."]),
 
