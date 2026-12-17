@@ -182,12 +182,12 @@ window.PROJECTS = [
       I2(["assets/img/pend-cad-middle-exploded.jpg", "The middle subsection, exploded."], ["assets/img/pend-cad-section.jpg", "Section view of the full assembly."]),
 
       H("Simulation"),
-      P("The Simscape Multibody model is built from the URDF, so the links carry the real geometry and mass properties, with a motor model driving the arm. Its job is to tell me what the motor actually has to do: pulling mass properties from the model, the torque I need came out to about 0.02–0.04 N·m, roughly 5× below the 0.1 N·m placeholder I'd been designing around. Still in progress: an energy-based swing-up term, and cascaded PID loops for the arm's velocity and position and the motor's torque."),
+      P("The Simscape Multibody model is built from the URDF, so the links carry the real geometry and mass properties, with a motor model driving the arm. It doesn't work yet. Still in progress: an energy-based swing-up term, and cascaded PID loops for the arm's velocity and position and the motor's torque."),
       P("Oct 29: found a bug in the URDF/Simscape model: two joints were both named \"top\". Small thing, but it would have quietly broken the model."),
       I("assets/img/pend-simscape.jpg", "The in-progress Simscape model: the multibody pendulum (top), the motor model, the swing-up energy term (left) and the cascaded PID loops (bottom)."),
 
       H("Electronics design and rewind"),
-      P("With the torque spec in hand, I rewound the motor for 24 V operation. Oct 28: I unwound the stock Flycat 5010 (12N14P, 750 Kv, wye, 28 AWG) and rewound it with 24 AWG, which predicts about 1,900 Kv. Winding is dLRK, AabBCcaABbcC."),
+      P("I rewound the motor for 24 V operation before the sim was working. Pulling mass properties from the URDF, the torque I need came out to about 0.02–0.04 N·m, roughly 5× below the 0.1 N·m placeholder I'd been designing around. Oct 28: I unwound the stock Flycat 5010 (12N14P, 750 Kv, wye, 28 AWG) and rewound it with 24 AWG, which predicts about 1,900 Kv. Winding is dLRK, AabBCcaABbcC."),
       P("The rewind didn't go smoothly. The enamel wouldn't solder, it just charred black, so I had to strip it mechanically. Then my multimeter died mid-build, so I checked the winding by how it felt spinning by hand. By the end of November the stator was rewound, tested and running."),
       P("The rewound motor sets the electronics. Controller v1 is a six-layer board around an STM32G473, with a DRV8305 gate driver running CSD18532Q5B FETs on a 12–24 V bus, a 5 mΩ shunt on each phase, an INA238 on the bus, a quadrature encoder input, and USB-C through an FT231X for programming and logging."),
       I("assets/img/pend-schematic.jpg", "Controller v1 schematic architecture: gate driver and control, MCU, three half-bridges, two INA238 power monitors, power rails, connectors and USB-UART."),
