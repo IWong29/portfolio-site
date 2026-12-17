@@ -168,7 +168,7 @@ window.PROJECTS = [
     date: "2025 – 2026",
     status: "In progress",
     tags: ["Mechanical", "Electronics", "Embedded & Software", "Controls", "Integration"],
-    cover: "assets/img/pend-ctrl-render.jpg",
+    cover: "assets/img/pend-cad-section.jpg",
     summary:
       "An inverted pendulum balanced on a rotating arm, driven by a rewound drone motor and my own FOC motor controller. Motor rewound and running; controller v2 in design.",
     story: [
