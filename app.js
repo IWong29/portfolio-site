@@ -427,7 +427,7 @@
 
   // Top-bar label next to the name, on the public Beta Portfolio only.
   if (!FULL) document.querySelector(".brand").insertAdjacentHTML("afterend",
-    `<span class="nav-beta"><span class="dot"></span>Beta Portfolio</span>`);
+    `<span class="nav-beta"><span class="dot"></span>Beta Portfolio - Still in Progress</span>`);
 
   document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("hashchange", route);
