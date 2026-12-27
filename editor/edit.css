@@ -1,0 +1,58 @@
+/* Local editor only. Never loaded on the public site. */
+.pe-bar { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 14px; background: #14191a; border: 1px solid #3a4648; box-shadow: 0 12px 40px rgba(0,0,0,.6); font: 500 14px Inter, system-ui, sans-serif; color: #e8eeee; }
+.pe-bar .pe-state { padding: 0 6px; color: #a9b6b8; white-space: nowrap; }
+.pe-bar .pe-state.dirty { color: #ffd28a; }
+.pe-btn { font: 500 14px Inter, system-ui, sans-serif; color: #e8eeee; background: #222a2c; border: 1px solid #3a4648; border-radius: 9px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.pe-btn:hover { background: #2d383a; }
+.pe-btn:disabled { opacity: .4; cursor: default; }
+.pe-btn.main { background: #457b86; border-color: #457b86; color: #fff; }
+.pe-btn:focus-visible, .pe-modal :focus-visible { outline: 2px solid #8fc7d2; outline-offset: 2px; }
+
+.pe-on [contenteditable] { outline: 1px dashed rgba(143,199,210,.35); outline-offset: 4px; border-radius: 3px; cursor: text; min-width: 1.5em; user-select: text; }
+.pe-on [contenteditable]:hover { outline-color: rgba(143,199,210,.8); }
+.pe-on [contenteditable]:focus { outline: 2px solid #8fc7d2; }
+.pe-on [contenteditable]:empty::before { content: attr(data-ph); opacity: .45; }
+.pe-on [contenteditable]:empty { min-height: 1.2em; }
+.pe-on .story-fig, .pe-on .detail-cover { cursor: default; }
+.pe-on .pe-drop { outline: 3px solid #ffd28a !important; outline-offset: 3px; }
+.pe-on .hero-collage img { transition: none; }
+.pe-on .story { min-height: 80px; }
+.pe-addend { display: block; margin: 20px auto; }
+
+.pe-tools { position: fixed; z-index: 90; display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; max-width: 430px; border-radius: 11px; background: #14191a; border: 1px solid #3a4648; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
+.pe-tools[hidden] { display: none; }
+.pe-tools .pe-btn { padding: 5px 9px; font-size: 13px; }
+
+.pe-back { color: #e8eeee; font: 600 16px Inter, sans-serif; position: fixed; inset: 0; z-index: 110; background: rgba(5,6,8,.8); display: grid; place-items: center; padding: 20px; }
+.pe-modal { width: min(620px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: #14191a; color: #e8eeee; border: 1px solid #3a4648; border-radius: 16px; padding: 22px; font: 400 14px/1.5 Inter, system-ui, sans-serif; }
+.pe-modal.wide { width: min(900px, 100%); }
+.pe-modal h3 { margin: 0 0 14px; font-size: 20px; }
+.pe-modal p { margin: 0 0 14px; color: #a9b6b8; }
+.pe-field { display: block; margin: 0 0 14px; }
+.pe-field > span { display: block; margin-bottom: 5px; font-weight: 600; }
+.pe-field small { display: block; margin-top: 4px; color: #a9b6b8; }
+.pe-field input:not([type=checkbox]), .pe-field textarea, .pe-field select { width: 100%; box-sizing: border-box; padding: 9px 11px; font: inherit; color: #e8eeee; background: #0c1011; border: 1px solid #3a4648; border-radius: 9px; }
+.pe-field textarea { min-height: 90px; resize: vertical; }
+.pe-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.pe-checks label, .pe-check { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.pe-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.pe-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.pe-pics button { padding: 6px; background: #0c1011; border: 1px solid #3a4648; border-radius: 10px; color: #a9b6b8; cursor: pointer; font: 12px Inter, sans-serif; overflow-wrap: anywhere; }
+.pe-pics button:hover { border-color: #8fc7d2; }
+.pe-pics img { display: block; width: 100%; height: 90px; object-fit: contain; margin-bottom: 5px; }
+.pe-list { list-style: none; margin: 0; padding: 0; }
+.pe-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #263032; }
+.pe-list a { color: #8fc7d2; }
+.pe-toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 120; max-width: min(560px, 90vw); padding: 11px 16px; border-radius: 11px; background: #e8eeee; color: #14191a; font: 500 14px Inter, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+@media (max-width: 600px) { .pe-bar { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; } }
+.pe-btn[hidden] { display: none; }
+.pe-btn.ok { color: #9fd8b0; }
+.pe-btn.warn { color: #ffd28a; }
+/* Phones and tablets: bigger buttons, and 16px fields so iPhones don't zoom in on tap. */
+@media (pointer: coarse) {
+  .pe-tools .pe-btn, .pe-bar .pe-btn { min-height: 40px; }
+  .pe-field input:not([type=checkbox]), .pe-field textarea, .pe-field select { font-size: 16px; }
+}
+.pe-tools { box-sizing: border-box; max-width: min(430px, calc(100vw - 16px)); }
+@media (max-width: 600px) { .pe-bar { justify-content: center; gap: 6px; padding: 6px; } .pe-bar .pe-btn { padding: 6px 9px; font-size: 13px; } .pe-bar .pe-state { font-size: 13px; } }
+@media (max-width: 600px) { .pe-toast { bottom: 120px; width: max-content; box-sizing: border-box; } }

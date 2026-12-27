@@ -12,6 +12,7 @@ window.PROFILE = {
   grad: "Expected Graduation May 2028",
   mission:
     "I like building robots and machines from start to finish, owning the whole hardware stack, from mechanical and electronics design to controls and firmware. I enjoy using first principles and analysis to drive a design, then getting real hardware in hand to test it. I'm always starting new projects and honing new skills along the way. More than anything, I want to understand how the world around me is designed and built, and to build some of it myself.",
+  aboutPhoto: "assets/img/about-me.jpg",
   interests: {
     "Engineering": ["Mechanical Design", "Electronics Design", "Controls", "Manufacturing, Testing, & Validation"],
     "Industry": ["Dynamic Robotics", "Space", "Product Design", "Equipment and Devices"],
@@ -26,6 +27,8 @@ window.PROFILE = {
     "Lab & Test": ["Dynamometers", "Instron", "Structural & Fatigue Test Design", "PCBA Debug"],
   },
   contact: {
+    heading: "Inquiries",
+    blurb: "Want to discuss technicals, projects, or roles? Feel free to reach out!",
     email: "iwong35@gatech.edu",
     linkedin: "https://linkedin.com/in/ihwong",
     linkedinLabel: "linkedin.com/in/ihwong",

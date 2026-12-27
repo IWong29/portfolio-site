@@ -1,7 +1,7 @@
 (() => {
   // Visitors always see the public "Beta Portfolio": in-progress cards blurred, draft projects hidden.
-  // The full working version shows only when previewing locally or with ?preview in the URL (not linked anywhere).
-  const FULL = ["localhost", "127.0.0.1", ""].includes(location.hostname) || new URLSearchParams(location.search).has("preview");
+  // The full working version shows only when previewing locally (or on the private Tailscale network) or with ?preview in the URL (not linked anywhere).
+  const FULL = ["localhost", "127.0.0.1", ""].includes(location.hostname) || location.hostname.endsWith(".ts.net") || new URLSearchParams(location.search).has("preview");
   document.body.classList.toggle("is-full", FULL);
   const P = window.PROFILE, PROJECTS = window.PROJECTS.filter((p) => FULL || !p.draft), WIP = FULL ? window.IN_PROGRESS
     // Publicly, draft projects show as blurred "in progress" cards instead of disappearing.
@@ -70,7 +70,7 @@
           <h3>About me</h3>
           <div class="about-me-row">
             <p class="about-mission">${esc(P.mission)}</p>
-            <figure class="about-photo"><img src="assets/img/about-me.jpg" alt="Ian working at his workbench at night" /></figure>
+            <figure class="about-photo"><img src="${esc(P.aboutPhoto)}" alt="Ian working at his workbench at night" /></figure>
           </div>
         </div>
         <div class="about-grid">
@@ -184,8 +184,8 @@
     <section class="block contact" id="contact">
       <div class="wrap">
         <div class="eyebrow reveal">Contact</div>
-        <h2 class="reveal">Inquiries</h2>
-        <p class="reveal">Want to discuss technicals, projects, or roles? Feel free to reach out!</p>
+        <h2 class="reveal">${esc(P.contact.heading)}</h2>
+        <p class="reveal">${esc(P.contact.blurb)}</p>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <a class="btn" href="mailto:${esc(P.contact.email)}">Email <span class="arrow">→</span></a>
           <a class="btn" href="${esc(P.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn <span class="arrow">→</span></a>
@@ -430,6 +430,12 @@
     `<span class="nav-beta"><span class="dot"></span>Beta Portfolio - Still in Progress</span>`);
 
   document.getElementById("year").textContent = new Date().getFullYear();
+  // Used only by the local editor (editor/edit.js) to redraw the page after a change.
+  if (FULL) window.PORTFOLIO_REDRAW = () => {
+    const p = bySlug(location.hash.split("/")[2]);
+    if (current === "detail" && p) { app.innerHTML = detail(p); wireDetail(p); } else { app.innerHTML = home(); wireHome(); }
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  };
   window.addEventListener("hashchange", route);
   route();
 })();
