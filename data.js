@@ -11,7 +11,7 @@ window.PROFILE = {
   degree: "Bachelor of Science in Mechanical Engineering",
   grad: "Expected Graduation May 2028",
   mission:
-    "I like building robots and machines from start to finish, owning the whole hardware stack, from mechanical and electronics design to controls and firmware. I enjoy using first principles and analysis to drive a design, then getting real hardware in hand to test it. I'm always starting new projects and honing new skills along the way. More than anything, I want to understand how the world around me is designed and built, and to build some of it myself.",
+    "I like building robots and machines from start to finish while owning the whole hardware stack, from mechanical and electronics design to controls and firmware. I enjoy using first principles and analysis to drive a design, then getting real hardware in hand to test it. I'm always starting new projects and honing new skills along the way. More than anything, I want to understand how the world around me is designed and built, and to build some of it myself.",
   aboutPhoto: "assets/img/about-me.jpg",
   interests: {
     "Engineering": ["Mechanical Design", "Electronics Design", "Controls", "Manufacturing, Testing, & Validation"],
